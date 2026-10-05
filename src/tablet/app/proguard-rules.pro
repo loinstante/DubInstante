@@ -1,0 +1,3 @@
+-keepclasseswithmembernames class * { native <methods>; }
+-keep class com.dubinstante.app.NativeBridge { *; }
+-keep class io.microshow.rxffmpeg.** { *; }

@@ -8,6 +8,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -23,7 +25,6 @@ import com.dubinstante.app.FontFamilyType
 import com.dubinstante.app.RythmoBand
 import com.dubinstante.app.RythmoPresets
 import com.dubinstante.app.RythmoStyle
-import kotlinx.coroutines.delay
 
 @Composable
 fun StyleCustomizationDialog(
@@ -34,11 +35,14 @@ fun StyleCustomizationDialog(
     var draftStyle by remember { mutableStateOf(initialStyle) }
 
     // Animated position for live preview
-    var previewPositionMs by remember { mutableStateOf(0L) }
+    val previewPositionMs = remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {
+        var startNanos = -1L
         while (true) {
-            delay(16)
-            previewPositionMs = (previewPositionMs + 16) % 6000
+            withFrameNanos { now ->
+                if (startNanos < 0) startNanos = now
+                previewPositionMs.longValue = ((now - startNanos) / 1_000_000L) % 6000
+            }
         }
     }
 
@@ -79,7 +83,7 @@ fun StyleCustomizationDialog(
                         )
                     }
                     IconButton(onClick = onDismissRequest) {
-                        Text("✕", fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurface)
+                        Icon(Icons.Filled.Close, contentDescription = "Close", tint = MaterialTheme.colorScheme.onSurface)
                     }
                 }
 
@@ -103,7 +107,7 @@ fun StyleCustomizationDialog(
                     RythmoBand(
                         text = "DubInstante - Bande Rythmo Studio Preview...",
                         onTextChanged = {},
-                        currentPositionMs = previewPositionMs,
+                        positionMs = previewPositionMs,
                         speedPixelsPerSecond = 140,
                         onSeekRequested = {},
                         style = draftStyle,
@@ -147,7 +151,7 @@ fun StyleCustomizationDialog(
                                         .size(12.dp)
                                         .clip(CircleShape)
                                         .background(preset.textColor)
-                                        .border(1.dp, Color.Gray, CircleShape)
+                                        .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
                                 )
                                 Spacer(modifier = Modifier.width(6.dp))
                                 Text(name, fontSize = 13.sp)
@@ -320,7 +324,7 @@ private fun ColorRow(
                         .background(color)
                         .border(
                             width = if (isSelected) 3.dp else 1.dp,
-                            color = if (isSelected) MaterialTheme.colorScheme.primary else Color.Gray.copy(alpha = 0.5f),
+                            color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline,
                             shape = CircleShape
                         )
                         .clickable { onSelect(color) }

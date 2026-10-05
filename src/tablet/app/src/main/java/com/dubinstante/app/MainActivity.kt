@@ -9,12 +9,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -23,7 +20,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -34,12 +30,14 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.SeekParameters
+import com.dubinstante.app.ui.DubInstanteTheme
 import com.dubinstante.app.ui.SingleTrackPanel
+import com.dubinstante.app.ui.StudioHeader
 import com.dubinstante.app.ui.StyleCustomizationDialog
+import com.dubinstante.app.ui.TransportBar
 import java.io.File
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -48,7 +46,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
+            DubInstanteTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -73,26 +71,24 @@ fun TabletStudioScreen() {
     var totalDurationMs by remember { mutableLongStateOf(0L) }
     var isPlaying by remember { mutableStateOf(false) }
 
-    // State linked to C++ NativeBridge & ViewModel
     val rythmoText by playbackViewModel.rythmoText.collectAsState()
     val rythmoSpeed by playbackViewModel.rythmoSpeed.collectAsState()
     val rythmoStyle by playbackViewModel.rythmoStyle.collectAsState()
-    val currentPositionMs by playbackViewModel.currentPositionMs.collectAsState()
     val currentTakePath by playbackViewModel.currentTakePath.collectAsState()
     val takeDurationMs by playbackViewModel.takeDurationMs.collectAsState()
     val isAuditionPlaying by playbackViewModel.isAuditionPlaying.collectAsState()
+    // Never read `.value` of this during composition: it changes every frame and
+    // would recompose the whole screen. Leaves read it (draw phase / small composables).
+    val positionMs = playbackViewModel.currentPositionMs.collectAsState()
 
-    // Dialog state
     var showStyleDialog by remember { mutableStateOf(false) }
 
-    // Recording & Export Services
     val audioRecorder = remember { AndroidAudioRecorder(context) }
     val exportService = remember { AndroidExportService(context) }
     var isRecording by remember { mutableStateOf(false) }
     var isExporting by remember { mutableStateOf(false) }
     var exportProgress by remember { mutableIntStateOf(0) }
 
-    // ExoPlayer for Video Playback
     val exoPlayer = remember {
         val audioAttributes = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
@@ -105,14 +101,31 @@ fun TabletStudioScreen() {
         }
     }
 
-    // Secondary Audio Player for Take Auditioning
     val takeAudioPlayer = remember {
         ExoPlayer.Builder(context).build().apply {
             playWhenReady = false
         }
     }
 
-    // Synchronize volume
+    // Slider / band drags fire dozens of seeks per second: apply at most one per 50 ms.
+    val seekCoalescer = remember {
+        SeekCoalescer(coroutineScope) { ms ->
+            exoPlayer.seekTo(ms)
+            if (playbackViewModel.isAuditionPlaying.value) takeAudioPlayer.seekTo(ms)
+        }
+    }
+    val seekTo: (Long) -> Unit = { ms ->
+        exoPlayer.setSeekParameters(SeekParameters.EXACT)
+        playbackViewModel.updatePosition(ms)
+        seekCoalescer.flush(ms)
+    }
+    val scrubTo: (Long) -> Unit = { ms ->
+        exoPlayer.setSeekParameters(SeekParameters.CLOSEST_SYNC)
+        playbackViewModel.updatePosition(ms)
+        seekCoalescer.request(ms)
+    }
+    val scrubEnd: () -> Unit = { seekTo(playbackViewModel.currentPositionMs.value) }
+
     LaunchedEffect(volume) {
         exoPlayer.volume = volume
         playbackViewModel.setVolume(volume)
@@ -121,7 +134,6 @@ fun TabletStudioScreen() {
         takeAudioPlayer.volume = micVolume.coerceIn(0f, 1f)
     }
 
-    // Export Document Launcher
     val saveVideoLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("video/mp4")
     ) { uri: Uri? ->
@@ -152,8 +164,10 @@ fun TabletStudioScreen() {
             }
         }
     }
+    val launchExport = {
+        saveVideoLauncher.launch("dubinstante_export_${System.currentTimeMillis()}.mp4")
+    }
 
-    // Stop recording handler
     val handleStopRecording = {
         if (isRecording) {
             exoPlayer.pause()
@@ -171,7 +185,6 @@ fun TabletStudioScreen() {
     }
     val handleStopRecordingState by rememberUpdatedState(handleStopRecording)
 
-    // Player event listeners
     DisposableEffect(exoPlayer) {
         val listener = object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
@@ -191,6 +204,7 @@ fun TabletStudioScreen() {
 
             override fun onIsPlayingChanged(playing: Boolean) {
                 isPlaying = playing
+                if (!playing) playbackViewModel.updatePosition(exoPlayer.currentPosition)
             }
         }
         exoPlayer.addListener(listener)
@@ -201,39 +215,37 @@ fun TabletStudioScreen() {
         }
     }
 
-    // High precision sync loop for position updates
-    LaunchedEffect(exoPlayer) {
+    // One position update per display frame, only while playing (follows the panel's refresh rate).
+    LaunchedEffect(exoPlayer, isPlaying) {
+        if (!isPlaying) return@LaunchedEffect
         while (true) {
-            if (exoPlayer.isPlaying) {
-                playbackViewModel.updatePosition(exoPlayer.currentPosition)
-            }
-            delay(16) // ~60fps
+            withFrameNanos { }
+            playbackViewModel.updatePosition(exoPlayer.currentPosition)
         }
     }
 
-    // Mic Permission Launcher
+    val startRecording = {
+        if (isAuditionPlaying) {
+            takeAudioPlayer.pause()
+            playbackViewModel.setAuditionPlaying(false)
+        }
+        seekTo(0L)
+        if (audioRecorder.startRecording()) {
+            exoPlayer.play()
+            isRecording = true
+        }
+    }
+
     val micPermissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
         if (isGranted) {
-            // Stop auditioning if active
-            if (isAuditionPlaying) {
-                takeAudioPlayer.pause()
-                playbackViewModel.setAuditionPlaying(false)
-            }
-            exoPlayer.seekTo(0)
-            playbackViewModel.updatePosition(0L)
-            val started = audioRecorder.startRecording()
-            if (started) {
-                exoPlayer.play()
-                isRecording = true
-            }
+            startRecording()
         } else {
             Toast.makeText(context, "Microphone permission is required for dubbing", Toast.LENGTH_SHORT).show()
         }
     }
 
-    // Toggle Audition Take
     val handleAuditionToggle: () -> Unit = {
         if (isAuditionPlaying) {
             exoPlayer.pause()
@@ -243,9 +255,8 @@ fun TabletStudioScreen() {
             currentTakePath?.let { path ->
                 takeAudioPlayer.setMediaItem(MediaItem.fromUri(Uri.fromFile(File(path))))
                 takeAudioPlayer.prepare()
-                exoPlayer.seekTo(0)
                 takeAudioPlayer.seekTo(0)
-                playbackViewModel.updatePosition(0L)
+                seekTo(0L)
                 exoPlayer.play()
                 takeAudioPlayer.play()
                 playbackViewModel.setAuditionPlaying(true)
@@ -253,7 +264,6 @@ fun TabletStudioScreen() {
         }
     }
 
-    // Video Picker Launcher (Supports MP4, MKV, WebM)
     val videoPickerLauncher = rememberLauncherForActivityResult(
         contract = object : ActivityResultContracts.OpenDocument() {
             override fun createIntent(context: android.content.Context, input: Array<String>): android.content.Intent {
@@ -279,127 +289,42 @@ fun TabletStudioScreen() {
 
             exoPlayer.setMediaItem(MediaItem.fromUri(uri))
             exoPlayer.prepare()
-            exoPlayer.seekTo(0)
-            playbackViewModel.updatePosition(0L)
+            seekTo(0L)
         }
     }
+    val openVideo = { videoPickerLauncher.launch(arrayOf("video/*")) }
 
-    // Studio Layout
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        // Top App Bar / Studio Header
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(64.dp),
-            color = MaterialTheme.colorScheme.surface,
-            tonalElevation = 3.dp
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(horizontal = 20.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                // Branding & Title
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(id = R.drawable.logo),
-                        contentDescription = "DubInstante Logo",
-                        modifier = Modifier.size(32.dp)
-                    )
-                    Spacer(modifier = Modifier.width(12.dp))
-                    Column {
-                        Text(
-                            text = "DubInstante Studio",
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary
-                        )
-                        Text(
-                            text = "Tablet Edition • 1 Mic Studio",
-                            fontSize = 11.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                    if (selectedVideoName != null) {
-                        Spacer(modifier = Modifier.width(16.dp))
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
-                        ) {
-                            Text(
-                                text = "🎬 $selectedVideoName",
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.Medium,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
-                            )
-                        }
-                    }
-                }
+        StudioHeader(
+            videoName = selectedVideoName,
+            canExport = currentTakePath != null && !isRecording && !isExporting,
+            onOpenVideo = openVideo,
+            onOpenStyle = { showStyleDialog = true },
+            onExport = launchExport
+        )
 
-                // Action Buttons
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    OutlinedButton(
-                        onClick = { videoPickerLauncher.launch(arrayOf("video/*")) },
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        Text("📁 Open Video", fontSize = 13.sp)
-                    }
-
-                    OutlinedButton(
-                        onClick = { showStyleDialog = true },
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 8.dp)
-                    ) {
-                        Text("🎨 Band Style", fontSize = 13.sp)
-                    }
-
-                    Button(
-                        onClick = {
-                            saveVideoLauncher.launch("dubinstante_export_${System.currentTimeMillis()}.mp4")
-                        },
-                        enabled = currentTakePath != null && !isRecording && !isExporting,
-                        shape = RoundedCornerShape(8.dp),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B5E20))
-                    ) {
-                        Text("💾 Export", fontSize = 13.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-        }
-
-        // Main Studio Console (Two-Pane Landscape Layout)
         Row(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(12.dp)
         ) {
-            // Left Column: Primary Stage (Video + Rythmo Band + Transport Bar)
             Column(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxHeight(),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                // 16:9 Video Canvas
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
                         .weight(1f)
                         .clip(RoundedCornerShape(12.dp))
                         .background(Color.Black)
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f), RoundedCornerShape(12.dp)),
+                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(12.dp)),
                     contentAlignment = Alignment.Center
                 ) {
                     if (selectedVideoUri != null) {
@@ -416,11 +341,11 @@ fun TabletStudioScreen() {
                                 text = "No Video Loaded",
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Medium,
-                                color = Color.Gray
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Button(
-                                onClick = { videoPickerLauncher.launch(arrayOf("video/*")) },
+                                onClick = openVideo,
                                 shape = RoundedCornerShape(8.dp)
                             ) {
                                 Text("Open Video to Begin")
@@ -429,160 +354,66 @@ fun TabletStudioScreen() {
                     }
                 }
 
-                // Rythmo Band (Dedicated Tablet Height 110dp)
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(110.dp),
                     shape = RoundedCornerShape(10.dp),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
                     RythmoBand(
                         text = rythmoText,
-                        onTextChanged = { newText ->
-                            playbackViewModel.setRythmoText(newText)
-                        },
-                        currentPositionMs = currentPositionMs,
+                        onTextChanged = playbackViewModel::setRythmoText,
+                        positionMs = positionMs,
                         speedPixelsPerSecond = rythmoSpeed.toInt(),
-                        onSeekRequested = { newMs ->
-                            exoPlayer.seekTo(newMs)
-                            playbackViewModel.updatePosition(newMs)
-                            if (isAuditionPlaying) {
-                                takeAudioPlayer.seekTo(newMs)
-                            }
-                        },
+                        onSeekRequested = scrubTo,
+                        onSeekFinished = scrubEnd,
                         style = rythmoStyle,
                         modifier = Modifier.fillMaxSize()
                     )
                 }
 
-                // Transport & Scrubbing Bar
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(60.dp),
                     shape = RoundedCornerShape(10.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
                 ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(horizontal = 16.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Jump to Start
-                        IconButton(
-                            onClick = {
-                                exoPlayer.seekTo(0)
-                                playbackViewModel.updatePosition(0L)
-                                if (isAuditionPlaying) {
-                                    takeAudioPlayer.seekTo(0)
-                                }
-                            },
-                            enabled = selectedVideoUri != null
-                        ) {
-                            Text("⏮", fontSize = 18.sp)
-                        }
-
-                        // Step back 5s
-                        IconButton(
-                            onClick = {
-                                val target = (currentPositionMs - 5000L).coerceAtLeast(0L)
-                                exoPlayer.seekTo(target)
-                                playbackViewModel.updatePosition(target)
-                                if (isAuditionPlaying) {
-                                    takeAudioPlayer.seekTo(target)
-                                }
-                            },
-                            enabled = selectedVideoUri != null
-                        ) {
-                            Text("⏪", fontSize = 16.sp)
-                        }
-
-                        // Play / Pause Toggle
-                        FilledIconButton(
-                            onClick = {
-                                if (isPlaying) {
-                                    exoPlayer.pause()
-                                    if (isAuditionPlaying) takeAudioPlayer.pause()
-                                } else {
-                                    exoPlayer.play()
-                                    if (isAuditionPlaying) takeAudioPlayer.play()
-                                }
-                            },
-                            enabled = selectedVideoUri != null && !isRecording,
-                            modifier = Modifier.size(42.dp)
-                        ) {
-                            Text(if (isPlaying) "⏸" else "▶", fontSize = 18.sp)
-                        }
-
-                        // Step forward 5s
-                        IconButton(
-                            onClick = {
-                                val target = (currentPositionMs + 5000L).coerceAtMost(totalDurationMs)
-                                exoPlayer.seekTo(target)
-                                playbackViewModel.updatePosition(target)
-                                if (isAuditionPlaying) {
-                                    takeAudioPlayer.seekTo(target)
-                                }
-                            },
-                            enabled = selectedVideoUri != null
-                        ) {
-                            Text("⏩", fontSize = 16.sp)
-                        }
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        // Timecode Display
-                        Text(
-                            text = "${formatTimecode(currentPositionMs)} / ${formatTimecode(totalDurationMs)}",
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface
-                        )
-
-                        Spacer(modifier = Modifier.width(12.dp))
-
-                        // Scrubbing Slider
-                        Slider(
-                            value = if (totalDurationMs > 0) currentPositionMs.toFloat() / totalDurationMs else 0f,
-                            onValueChange = { ratio ->
-                                val target = (ratio * totalDurationMs).toLong()
-                                exoPlayer.seekTo(target)
-                                playbackViewModel.updatePosition(target)
-                                if (isAuditionPlaying) {
-                                    takeAudioPlayer.seekTo(target)
-                                }
-                            },
-                            enabled = selectedVideoUri != null && !isRecording,
-                            modifier = Modifier.weight(1f)
-                        )
-                    }
+                    TransportBar(
+                        positionMs = positionMs,
+                        totalDurationMs = totalDurationMs,
+                        isPlaying = isPlaying,
+                        hasVideo = selectedVideoUri != null,
+                        isRecording = isRecording,
+                        onJumpStart = { seekTo(0L) },
+                        onStep = { delta ->
+                            seekTo((positionMs.value + delta).coerceIn(0L, totalDurationMs))
+                        },
+                        onTogglePlay = {
+                            if (isPlaying) {
+                                exoPlayer.pause()
+                                if (isAuditionPlaying) takeAudioPlayer.pause()
+                            } else {
+                                exoPlayer.play()
+                                if (isAuditionPlaying) takeAudioPlayer.play()
+                            }
+                        },
+                        onScrub = scrubTo,
+                        onScrubEnd = scrubEnd
+                    )
                 }
             }
 
-            // Right Column: Single Track Console (approx 340dp width)
             SingleTrackPanel(
                 isRecording = isRecording,
                 onRecordToggle = {
                     if (isRecording) {
                         handleStopRecording()
+                    } else if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        startRecording()
                     } else {
-                        if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                            if (isAuditionPlaying) {
-                                takeAudioPlayer.pause()
-                                playbackViewModel.setAuditionPlaying(false)
-                            }
-                            exoPlayer.seekTo(0)
-                            playbackViewModel.updatePosition(0L)
-                            val started = audioRecorder.startRecording()
-                            if (started) {
-                                exoPlayer.play()
-                                isRecording = true
-                            }
-                        } else {
-                            micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
-                        }
+                        micPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
                     }
                 },
                 hasTake = currentTakePath != null,
@@ -594,22 +425,19 @@ fun TabletStudioScreen() {
                     playbackViewModel.clearTake()
                     Toast.makeText(context, "Take discarded.", Toast.LENGTH_SHORT).show()
                 },
-                onExportClick = {
-                    saveVideoLauncher.launch("dubinstante_export_${System.currentTimeMillis()}.mp4")
-                },
+                onExportClick = launchExport,
                 volume = volume,
                 onVolumeChange = { volume = it },
                 micVolume = micVolume,
                 onMicVolumeChange = { micVolume = it },
                 rythmoSpeed = rythmoSpeed,
-                onSpeedChange = { playbackViewModel.setRythmoSpeed(it) },
+                onSpeedChange = playbackViewModel::setRythmoSpeed,
                 hasVideoLoaded = selectedVideoUri != null,
                 modifier = Modifier.width(360.dp)
             )
         }
     }
 
-    // Style Customization Dialog
     if (showStyleDialog) {
         StyleCustomizationDialog(
             initialStyle = rythmoStyle,
@@ -621,7 +449,6 @@ fun TabletStudioScreen() {
         )
     }
 
-    // Export Progress Modal
     if (isExporting) {
         Box(
             modifier = Modifier
@@ -667,12 +494,4 @@ fun TabletStudioScreen() {
             }
         }
     }
-}
-
-private fun formatTimecode(ms: Long): String {
-    val totalSeconds = ms / 1000
-    val minutes = totalSeconds / 60
-    val seconds = totalSeconds % 60
-    val millis = ms % 1000
-    return String.format(Locale.US, "%02d:%02d.%03d", minutes, seconds, millis)
 }

@@ -11,7 +11,7 @@ public struct MainStudioView: View {
 
     public var body: some View {
         ZStack {
-            Color(white: 0.08).ignoresSafeArea()
+            Theme.background.ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Top Navigation & Actions Bar
@@ -38,19 +38,19 @@ public struct MainStudioView: View {
                         // Rythmo Band (Height 110)
                         RythmoBandView(
                             text: $viewModel.rythmoText,
-                            currentPositionMs: viewModel.videoService.currentPositionMs,
+                            clock: viewModel.videoService.clock,
+                            isPlaying: viewModel.videoService.isPlaying,
                             speedPixelsPerSecond: viewModel.rythmoSpeed,
                             style: viewModel.rythmoStyle,
-                            onSeekRequested: { targetMs in
-                                viewModel.videoService.seek(toMs: targetMs)
-                            }
+                            onScrub: { targetMs in viewModel.videoService.scrub(toMs: targetMs) },
+                            onScrubEnd: { viewModel.videoService.endScrub() }
                         )
                         .frame(height: 110)
 
                         // Transport & Scrubbing Bar (Height 60)
                         TransportBarView(
+                            clock: viewModel.videoService.clock,
                             isPlaying: viewModel.videoService.isPlaying,
-                            currentPositionMs: viewModel.videoService.currentPositionMs,
                             totalDurationMs: viewModel.videoService.totalDurationMs,
                             hasVideo: viewModel.videoService.currentVideoURL != nil,
                             isRecording: viewModel.recordService.isRecording,
@@ -58,7 +58,8 @@ public struct MainStudioView: View {
                             onStepBack5s: { viewModel.videoService.stepSeconds(-5.0) },
                             onTogglePlayPause: { viewModel.videoService.togglePlayPause() },
                             onStepForward5s: { viewModel.videoService.stepSeconds(5.0) },
-                            onSeek: { targetMs in viewModel.videoService.seek(toMs: targetMs) }
+                            onScrub: { targetMs in viewModel.videoService.scrub(toMs: targetMs) },
+                            onScrubEnd: { viewModel.videoService.endScrub() }
                         )
                     }
 
@@ -125,22 +126,22 @@ public struct MainStudioView: View {
                 ProgressView(value: Double(viewModel.exportService.exportProgress), total: 100.0)
                     .progressViewStyle(.circular)
                     .scaleEffect(1.5)
-                    .tint(.blue)
+                    .tint(Theme.accent)
 
                 Text("Export de la vidéo doublée...")
                     .font(.system(size: 18, weight: .bold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Theme.textPrimary)
 
                 Text("\(viewModel.exportService.exportProgress)%")
                     .font(.system(size: 16, weight: .semibold, design: .monospaced))
-                    .foregroundColor(.blue)
+                    .foregroundColor(Theme.accent)
 
                 Text("Mixage matériel AVFoundation du son vidéo et de la piste micro")
                     .font(.system(size: 12))
-                    .foregroundColor(.gray)
+                    .foregroundColor(Theme.textMuted)
             }
             .padding(32)
-            .background(Color(white: 0.15))
+            .background(Theme.surface)
             .cornerRadius(16)
         }
     }

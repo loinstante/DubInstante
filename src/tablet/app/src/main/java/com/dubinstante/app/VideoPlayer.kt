@@ -21,7 +21,7 @@ fun VideoPlayer(
         factory = {
             PlayerView(context).apply {
                 player = exoPlayer
-                useController = true
+                useController = false
                 resizeMode = androidx.media3.ui.AspectRatioFrameLayout.RESIZE_MODE_FIT
             }
         }

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F20000010000000000000021 /* PlaybackClock.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000021 /* PlaybackClock.swift */; };
 		F20000010000000000000020 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000020 /* Theme.swift */; };
 		F20000010000000000000001 /* DubInstanteApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000001 /* DubInstanteApp.swift */; };
 		F20000010000000000000002 /* RythmoStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000010000000000000002 /* RythmoStyle.swift */; };
@@ -26,6 +27,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		F10000010000000000000021 /* PlaybackClock.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaybackClock.swift; sourceTree = "<group>"; };
 		F10000010000000000000020 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
 		F40000010000000000000001 /* DubInstante.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DubInstante.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F10000010000000000000001 /* DubInstanteApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DubInstanteApp.swift; sourceTree = "<group>"; };
@@ -92,6 +94,7 @@
 			children = (
 				F10000010000000000000002 /* RythmoStyle.swift */,
 				F10000010000000000000003 /* AudioTake.swift */,
+				F10000010000000000000021 /* PlaybackClock.swift */,
 				F10000010000000000000020 /* Theme.swift */,
 			);
 			path = Models;
@@ -208,6 +211,7 @@
 				F20000010000000000000001 /* DubInstanteApp.swift in Sources */,
 				F20000010000000000000002 /* RythmoStyle.swift in Sources */,
 				F20000010000000000000003 /* AudioTake.swift in Sources */,
+				F20000010000000000000021 /* PlaybackClock.swift in Sources */,
 				F20000010000000000000020 /* Theme.swift in Sources */,
 				F20000010000000000000004 /* VideoPlayerService.swift in Sources */,
 				F20000010000000000000005 /* AudioRecordingService.swift in Sources */,

@@ -9,6 +9,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -24,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
@@ -33,16 +38,20 @@ import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.SeekParameters
 import com.dubinstante.app.ui.DubInstanteTheme
 import com.dubinstante.app.ui.SingleTrackPanel
+import com.dubinstante.app.ui.StartupSplash
 import com.dubinstante.app.ui.StudioHeader
 import com.dubinstante.app.ui.StyleCustomizationDialog
 import com.dubinstante.app.ui.TransportBar
 import java.io.File
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
         super.onCreate(savedInstanceState)
 
         setContent {
@@ -51,15 +60,65 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    TabletStudioScreen()
+                    AppRoot()
                 }
             }
         }
     }
 }
 
+private const val SPLASH_MIN_MS = 900L
+private const val SPLASH_PROGRESS_AFTER_MS = 1200L
+private const val SPLASH_SLOW_HINT_AFTER_MS = 6000L
+
+/**
+ * Shows the animated splash from the very first frame, then builds the studio
+ * underneath it and fades the splash out once the studio has drawn.
+ */
 @Composable
-fun TabletStudioScreen() {
+private fun AppRoot() {
+    var composeStudio by remember { mutableStateOf(false) }
+    var studioReady by remember { mutableStateOf(false) }
+    var minTimeElapsed by remember { mutableStateOf(false) }
+    var showProgress by remember { mutableStateOf(false) }
+    var showSlowHint by remember { mutableStateOf(false) }
+
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        withContext(Dispatchers.Default) { NativeBridge.preload() }
+        composeStudio = true
+    }
+    LaunchedEffect(Unit) {
+        delay(SPLASH_MIN_MS)
+        minTimeElapsed = true
+        delay(SPLASH_PROGRESS_AFTER_MS - SPLASH_MIN_MS)
+        showProgress = true
+        delay(SPLASH_SLOW_HINT_AFTER_MS - SPLASH_PROGRESS_AFTER_MS)
+        showSlowHint = true
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        if (composeStudio) {
+            TabletStudioScreen(onReady = { studioReady = true })
+        }
+        AnimatedVisibility(
+            visible = !(studioReady && minTimeElapsed),
+            enter = EnterTransition.None,
+            exit = fadeOut(tween(300))
+        ) {
+            StartupSplash(showProgress = showProgress, showSlowHint = showSlowHint)
+        }
+    }
+}
+
+@Composable
+fun TabletStudioScreen(onReady: () -> Unit = {}) {
+    val onReadyState by rememberUpdatedState(onReady)
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        onReadyState()
+    }
+
     val context = LocalContext.current
     val playbackViewModel: PlaybackViewModel = viewModel()
     val coroutineScope = rememberCoroutineScope()

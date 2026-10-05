@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The system splash masks its 288dp icon to the inner 192dp circle: inset the logo to fit. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:drawable="@drawable/logo"
+        android:bottom="64dp"
+        android:left="64dp"
+        android:right="64dp"
+        android:top="64dp" />
+</layer-list>

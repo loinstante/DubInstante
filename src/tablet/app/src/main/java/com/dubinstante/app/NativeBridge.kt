@@ -5,6 +5,9 @@ class NativeBridge {
         init {
             System.loadLibrary("dubinstante_core")
         }
+
+        /** Forces the class (and so the native library) to load; call off the main thread. */
+        fun preload() = Unit
     }
 
     external fun initialize(): Long

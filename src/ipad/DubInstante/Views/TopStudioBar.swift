@@ -27,15 +27,15 @@ public struct TopStudioBar: View {
             HStack(spacing: 10) {
                 Image(systemName: "waveform.badge.mic")
                     .font(.system(size: 26))
-                    .foregroundColor(.blue)
+                    .foregroundColor(Theme.accent)
 
                 VStack(alignment: .leading, spacing: 2) {
                     Text("DubInstante Studio")
                         .font(.system(size: 18, weight: .bold))
-                        .foregroundColor(.blue)
+                        .foregroundColor(Theme.textPrimary)
                     Text("iPad Edition • 1 Mic Studio")
                         .font(.system(size: 11))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
                 }
             }
 
@@ -49,8 +49,8 @@ public struct TopStudioBar: View {
                 .font(.system(size: 12, weight: .medium))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 5)
-                .background(Color.blue.opacity(0.2))
-                .foregroundColor(.blue)
+                .background(Theme.surfaceRaised)
+                .foregroundColor(Theme.textPrimary)
                 .cornerRadius(8)
             }
 
@@ -63,8 +63,8 @@ public struct TopStudioBar: View {
                         .font(.system(size: 13, weight: .semibold))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Color(white: 0.2))
-                        .foregroundColor(.white)
+                        .background(Theme.surfaceRaised)
+                        .foregroundColor(Theme.textPrimary)
                         .cornerRadius(8)
                 }
 
@@ -73,8 +73,8 @@ public struct TopStudioBar: View {
                         .font(.system(size: 13, weight: .semibold))
                         .padding(.horizontal, 14)
                         .padding(.vertical, 8)
-                        .background(Color(white: 0.2))
-                        .foregroundColor(.white)
+                        .background(Theme.surfaceRaised)
+                        .foregroundColor(Theme.textPrimary)
                         .cornerRadius(8)
                 }
 
@@ -83,8 +83,8 @@ public struct TopStudioBar: View {
                         .font(.system(size: 13, weight: .bold))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 8)
-                        .background(canExport ? Color.green : Color.gray.opacity(0.3))
-                        .foregroundColor(.white)
+                        .background(canExport ? Theme.accent : Theme.surfaceRaised)
+                        .foregroundColor(canExport ? .white : Theme.textMuted)
                         .cornerRadius(8)
                 }
                 .disabled(!canExport)
@@ -92,6 +92,6 @@ public struct TopStudioBar: View {
         }
         .padding(.horizontal, 20)
         .frame(height: 64)
-        .background(Color(white: 0.14))
+        .background(Theme.surface)
     }
 }

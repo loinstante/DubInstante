@@ -2,7 +2,6 @@ package com.dubinstante.app.ui
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
@@ -15,7 +14,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,7 +42,7 @@ fun SingleTrackPanel(
             .fillMaxHeight()
             .padding(start = 8.dp, end = 12.dp, top = 8.dp, bottom = 12.dp),
         shape = RoundedCornerShape(14.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = CardDefaults.outlinedCardBorder()
     ) {
         Column(
@@ -84,13 +82,18 @@ fun SingleTrackPanel(
                 val statusBg = when {
                     isRecording -> MaterialTheme.colorScheme.error
                     isAuditionPlaying -> MaterialTheme.colorScheme.tertiary
-                    hasTake -> Color(0xFF2E7D32)
+                    hasTake -> BrandColors.Success
                     else -> MaterialTheme.colorScheme.surfaceVariant
                 }
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     color = statusBg,
-                    contentColor = Color.White
+                    contentColor = when {
+                        isRecording -> MaterialTheme.colorScheme.onError
+                        isAuditionPlaying -> MaterialTheme.colorScheme.onTertiary
+                        hasTake -> BrandColors.OnSuccess
+                        else -> MaterialTheme.colorScheme.onSurfaceVariant
+                    }
                 ) {
                     Text(
                         text = statusText,
@@ -104,17 +107,6 @@ fun SingleTrackPanel(
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
 
             // Record Button Section
-            val infiniteTransition = rememberInfiniteTransition(label = "recordPulse")
-            val pulseAlpha by infiniteTransition.animateFloat(
-                initialValue = 0.3f,
-                targetValue = 0.9f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(800, easing = LinearEasing),
-                    repeatMode = RepeatMode.Reverse
-                ),
-                label = "recordPulseAlpha"
-            )
-
             val recordButtonColor by animateColorAsState(
                 targetValue = if (isRecording) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                 label = "recordBtnColor"
@@ -138,7 +130,7 @@ fun SingleTrackPanel(
                             modifier = Modifier
                                 .size(14.dp)
                                 .clip(RoundedCornerShape(3.dp))
-                                .background(Color.White)
+                                .background(MaterialTheme.colorScheme.onError)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
@@ -151,7 +143,7 @@ fun SingleTrackPanel(
                             modifier = Modifier
                                 .size(14.dp)
                                 .clip(CircleShape)
-                                .background(Color.Red)
+                                .background(MaterialTheme.colorScheme.onPrimary)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
@@ -232,8 +224,7 @@ fun SingleTrackPanel(
                         Button(
                             onClick = onExportClick,
                             modifier = Modifier.fillMaxWidth(),
-                            shape = RoundedCornerShape(8.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF1B5E20))
+                            shape = RoundedCornerShape(8.dp)
                         ) {
                             Text("Export Dubbed Video", fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         }

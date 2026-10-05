@@ -47,10 +47,10 @@ public struct SingleTrackPanelView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Piste 1 • Studio Mic")
                         .font(.system(size: 16, weight: .bold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Theme.textPrimary)
                     Text("1 Micro • 1 Bande Rythmo")
                         .font(.system(size: 12))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
                 }
                 Spacer()
 
@@ -58,7 +58,7 @@ public struct SingleTrackPanelView: View {
                 statusBadge
             }
 
-            Divider().background(Color.white.opacity(0.1))
+            Divider().background(Theme.border)
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 16) {
@@ -80,27 +80,27 @@ public struct SingleTrackPanelView: View {
         }
         .padding(16)
         .frame(width: 340)
-        .background(Color(white: 0.12))
+        .background(Theme.surface)
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .overlay(
             RoundedRectangle(cornerRadius: 14)
-                .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                .stroke(Theme.border, lineWidth: 1)
         )
     }
 
     // MARK: - Subviews
 
     private var statusBadge: some View {
-        let (text, color): (String, Color) = {
-            if isRecording { return ("Recording", .red) }
-            if isAuditionPlaying { return ("Audition", .purple) }
-            if hasTake { return ("Prise Prête", Color.green) }
-            return ("Veille", Color.gray)
+        let (text, color, textColor): (String, Color, Color) = {
+            if isRecording { return ("Recording", Theme.danger, Theme.background) }
+            if isAuditionPlaying { return ("Audition", Theme.warning, Theme.background) }
+            if hasTake { return ("Prise Prête", Theme.success, Theme.background) }
+            return ("Veille", Theme.surfaceRaised, Theme.textMuted)
         }()
 
         return Text(text)
             .font(.system(size: 11, weight: .bold))
-            .foregroundColor(.white)
+            .foregroundColor(textColor)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(color)
@@ -117,10 +117,10 @@ public struct SingleTrackPanelView: View {
             }
             .frame(maxWidth: .infinity)
             .frame(height: 52)
-            .background(isRecording ? Color.red : Color(red: 0.8, green: 0.1, blue: 0.1))
-            .foregroundColor(.white)
+            .background(isRecording ? Theme.danger : Theme.accent)
+            .foregroundColor(Theme.textPrimary)
             .cornerRadius(10)
-            .shadow(color: isRecording ? Color.red.opacity(0.6) : .clear, radius: 8)
+            .shadow(color: isRecording ? Theme.danger.opacity(0.6) : .clear, radius: 8)
         }
         .disabled(!hasVideo)
     }
@@ -129,15 +129,15 @@ public struct SingleTrackPanelView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 Image(systemName: "waveform")
-                    .foregroundColor(.green)
+                    .foregroundColor(Theme.success)
                 Text("Prise enregistrée (\(String(format: "%.1f", Double(takeDurationMs) / 1000.0))s)")
                     .font(.system(size: 13, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Theme.textPrimary)
                 Spacer()
                 Button(action: onClearTake) {
                     Image(systemName: "trash")
                         .font(.system(size: 13))
-                        .foregroundColor(.red.opacity(0.8))
+                        .foregroundColor(Theme.danger)
                 }
             }
 
@@ -149,17 +149,17 @@ public struct SingleTrackPanelView: View {
                 }
                 .frame(maxWidth: .infinity)
                 .frame(height: 38)
-                .background(isAuditionPlaying ? Color.purple : Color(white: 0.22))
-                .foregroundColor(.white)
+                .background(isAuditionPlaying ? Theme.warning : Theme.surfaceRaised)
+                .foregroundColor(Theme.textPrimary)
                 .cornerRadius(8)
             }
         }
         .padding(12)
-        .background(Color(white: 0.17))
+        .background(Theme.surfaceRaised)
         .cornerRadius(10)
         .overlay(
             RoundedRectangle(cornerRadius: 10)
-                .stroke(Color.green.opacity(0.3), lineWidth: 1)
+                .stroke(Theme.success.opacity(0.3), lineWidth: 1)
         )
     }
 
@@ -167,21 +167,21 @@ public struct SingleTrackPanelView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Niveaux & Mixage")
                 .font(.system(size: 13, weight: .bold))
-                .foregroundColor(.white)
+                .foregroundColor(Theme.textPrimary)
 
             // Video Audio Level
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
                     Text("Volume Vidéo")
                         .font(.system(size: 12))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
                     Spacer()
                     Text("\(Int(volume * 100))%")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Theme.textPrimary)
                 }
                 Slider(value: $volume, in: 0.0...1.0)
-                    .tint(.blue)
+                    .tint(Theme.accent)
             }
 
             // Microphone Take Level
@@ -189,18 +189,18 @@ public struct SingleTrackPanelView: View {
                 HStack {
                     Text("Volume Prise Voix")
                         .font(.system(size: 12))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
                     Spacer()
                     Text("\(Int(micVolume * 100))%")
                         .font(.system(size: 12, weight: .semibold))
-                        .foregroundColor(.white)
+                        .foregroundColor(Theme.textPrimary)
                 }
                 Slider(value: $micVolume, in: 0.0...1.0)
-                    .tint(.green)
+                    .tint(Theme.accent)
             }
         }
         .padding(12)
-        .background(Color(white: 0.16))
+        .background(Theme.surfaceRaised)
         .cornerRadius(10)
     }
 
@@ -209,18 +209,18 @@ public struct SingleTrackPanelView: View {
             HStack {
                 Text("Vitesse Défilement")
                     .font(.system(size: 12))
-                    .foregroundColor(.gray)
+                    .foregroundColor(Theme.textMuted)
                 Spacer()
                 Text("\(Int(rythmoSpeed)) px/s")
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundColor(.white)
+                    .foregroundColor(Theme.textPrimary)
             }
 
             Slider(value: $rythmoSpeed, in: 40.0...250.0, step: 5.0)
-                .tint(.orange)
+                .tint(Theme.accent)
         }
         .padding(12)
-        .background(Color(white: 0.16))
+        .background(Theme.surfaceRaised)
         .cornerRadius(10)
     }
 }

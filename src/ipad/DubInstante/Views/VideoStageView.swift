@@ -22,18 +22,18 @@ public struct VideoStageView: View {
                 VStack(spacing: 14) {
                     Image(systemName: "film")
                         .font(.system(size: 48))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
 
                     Text("Aucune vidéo chargée")
                         .font(.headline)
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
 
                     Button(action: onOpenVideo) {
                         Label("Ouvrir une vidéo pour commencer", systemImage: "folder.badge.plus")
                             .font(.system(size: 14, weight: .semibold))
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
-                            .background(Color.blue)
+                            .background(Theme.accent)
                             .foregroundColor(.white)
                             .cornerRadius(8)
                     }
@@ -43,7 +43,7 @@ public struct VideoStageView: View {
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .overlay(
             RoundedRectangle(cornerRadius: 12)
-                .stroke(Color.white.opacity(0.12), lineWidth: 1)
+                .stroke(Theme.border, lineWidth: 1)
         )
     }
 }

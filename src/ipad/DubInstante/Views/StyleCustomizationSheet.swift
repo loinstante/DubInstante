@@ -18,7 +18,7 @@ public struct StyleCustomizationSheet: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text("Aperçu de la bande")
                         .font(.system(size: 13, weight: .bold))
-                        .foregroundColor(.gray)
+                        .foregroundColor(Theme.textMuted)
 
                     ZStack {
                         workingStyle.backgroundColor
@@ -39,7 +39,7 @@ public struct StyleCustomizationSheet: View {
                     .clipShape(RoundedRectangle(cornerRadius: 10))
                     .overlay(
                         RoundedRectangle(cornerRadius: 10)
-                            .stroke(Color.white.opacity(0.2), lineWidth: 1)
+                            .stroke(Theme.borderStrong, lineWidth: 1)
                     )
                 }
                 .padding(.horizontal)
@@ -57,8 +57,8 @@ public struct StyleCustomizationSheet: View {
                                             .font(.system(size: 13, weight: .semibold))
                                             .padding(.horizontal, 14)
                                             .padding(.vertical, 8)
-                                            .background(Color.blue.opacity(0.15))
-                                            .foregroundColor(.blue)
+                                            .background(Theme.surfaceRaised)
+                                            .foregroundColor(Theme.accent)
                                             .cornerRadius(8)
                                     }
                                 }
@@ -81,7 +81,7 @@ public struct StyleCustomizationSheet: View {
                                 Text("Taille du texte")
                                 Spacer()
                                 Text("\(Int(workingStyle.textSize)) pt")
-                                    .foregroundColor(.gray)
+                                    .foregroundColor(Theme.textMuted)
                             }
                             Slider(value: $workingStyle.textSize, in: 24...60, step: 2)
                         }

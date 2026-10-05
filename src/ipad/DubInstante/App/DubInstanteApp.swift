@@ -6,6 +6,7 @@ struct DubInstanteApp: App {
         WindowGroup {
             MainStudioView()
                 .preferredColorScheme(.dark)
+                .tint(Theme.accent)
         }
     }
 }

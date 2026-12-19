@@ -5,9 +5,14 @@ All notable changes to **DubInstante** will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.13.0] - 2026-12-19
 
 ### Added
+- **GPU Video Rendering (OpenGL)**: `VideoWidget` replaces the software `QPainter` path with OpenGL texture rendering (HiDPI aware, safe fullscreen reparenting, direct RGBA/BGRA upload without `QImage` conversion).
+- **Anti-domino Rythmo Editing Mode**: Typing overwrites adjacent spaces and deletions preserve downstream alignment (*Rythmo Band → Anti-domino editing mode*, enabled by default).
+- **SMPTE Timecode (`HH:MM:SS:FF`)**: Optional timecode display synced to the video frame rate, with unified time formatting via `TimeFormatter`.
+- **Recent Files Menu**: *File → Recent files* submenu listing up to 10 deduplicated projects with a clear action and instant close on mouseout.
+- **Companion Tablet Apps (Beta)**: Overhauled Android tablet studio console (`src/tablet/`, Kotlin/Compose 2.0, animated splash, keyboard-safe rythmo band) and new native Swift/SwiftUI iPadOS app (`src/ipad/`, CI built on `macos-26`).
 - **Multiple Takes per Track**: Recording no longer replaces the previous take. Every take is kept, and a new take is heard over its own range only (punch-in).
 - **Comping**: A take timeline under the video shows each track's takes. Unfold a track and click a take to hear it in that region; add a comp cut at the playhead with `S` (configurable) or with a right-click, remove cuts and takes from the context menu.
 - **Pre-roll**: Playback starts a configurable number of seconds (default 2) before the punch-in point; the armed track keeps playing its previous take until then.
@@ -16,6 +21,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Languages**: The interface follows the system language, or the one picked in the global settings. Available in English, French, Spanish, Brazilian Portuguese, German, Italian, Japanese, Simplified Chinese, Russian and Arabic (right-to-left); other languages fall back to English. Spanish to Arabic are machine translations awaiting review by native speakers.
 
 ### Changed
+- **Audio Output Profiles**: Stabilized with duplicate prevention, orphaned active-profile cleanup, hot-plug detection (`QMediaDevices::audioOutputsChanged`), `[disconnected]` indicator, automatic fallback to system default, and direct access to the *Audio & Microphones* tab via *Audio → Manage outputs...*.
+- **Documentation**: Updated FR and EN user guides and architecture reference in parity (`docs/fr/README.md` and `docs/en/README.md`).
 - **Stop Recording with Space**: `Space` now ends the take (default was `Escape`, which the rythmo band uses to push text); `Escape` still leaves the fullscreen recording.
 - **Interface Language**: Source texts are now English and the French interface comes from its translation; menus and buttons that mixed French and English ("Files", "Open MP4", "PLAY", "Master Vol") are consistent in each language.
 - **Project Format**: `.dbi` files are now version 2 (takes and comp per track). Projects from 0.12 and earlier open with their take as the only one; older builds refuse version 2 files instead of losing takes.

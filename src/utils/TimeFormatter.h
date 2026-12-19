@@ -30,6 +30,14 @@ QString format(qint64 milliseconds);
  */
 QString formatWithMillis(qint64 milliseconds);
 
+/**
+ * @brief Formats milliseconds to SMPTE timecode (HH:MM:SS:FF).
+ * @param milliseconds Time value in milliseconds (clamped to >= 0).
+ * @param fps Video frame rate (falls back to 25.0 when <= 0.0).
+ * @return Formatted SMPTE string.
+ */
+QString formatSMPTE(qint64 milliseconds, double fps = 25.0);
+
 } // namespace TimeFormatter
 
 #endif // TIMEFORMATTER_H

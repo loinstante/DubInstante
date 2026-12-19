@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.DubInstante" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#1B1B1B</item>
+        <item name="android:statusBarColor">#1B1B1B</item>
+        <item name="android:navigationBarColor">#1B1B1B</item>
+    </style>
+
+    <style name="Theme.DubInstante.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#1B1B1B</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.DubInstante</item>
+    </style>
+</resources>

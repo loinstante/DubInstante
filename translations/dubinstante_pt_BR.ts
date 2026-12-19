@@ -522,79 +522,79 @@ Windows: https://ffmpeg.org/download.html</translation>
         <translation>Atalhos de teclado</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="129"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="130"/>
         <source>Visual theme</source>
         <translation>Tema visual</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="132"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="133"/>
         <source>Automatic (system)</source>
         <translation>Automático (sistema)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="133"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="134"/>
         <source>Light Mode</source>
         <translation>Modo claro</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="134"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="135"/>
         <source>Premium Dark Mode</source>
         <translation>Modo escuro premium</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="138"/>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="483"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="139"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="497"/>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="141"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="142"/>
         <source>System (%1)</source>
         <translation>Sistema (%1)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="148"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="149"/>
         <source>Pre-recording countdown</source>
         <translation>Contagem regressiva antes da gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="151"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="152"/>
         <source>Off (instant)</source>
         <translation>Desativada (imediato)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="156"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="157"/>
         <source>Pre-roll before the punch-in</source>
         <extracomment>Pre-roll: playback before the point where recording replaces the old take (punch-in)</extracomment>
         <translation>Pré-roll antes do punch-in</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="158"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="159"/>
         <source>Playback starts this many seconds before the playhead; only what follows the playhead replaces the previous take.</source>
         <translation>A reprodução começa esta quantidade de segundos antes do cursor de reprodução; só o que vem depois do cursor substitui o take anterior.</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="160"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="161"/>
         <source>Off</source>
         <translation>Desativado</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="167"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="168"/>
         <source>Autosave (Cache)</source>
         <translation>Salvamento automático (cache)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="172"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="173"/>
         <source>Enable autosave to the cache</source>
         <translation>Ativar o salvamento automático no cache</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="179"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="180"/>
         <source>Save frequency:</source>
         <translation>Frequência de salvamento:</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="183"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="184"/>
         <source>Every %n minute(s)</source>
         <translation>
             <numerusform>A cada minuto</numerusform>
@@ -602,218 +602,228 @@ Windows: https://ffmpeg.org/download.html</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="209"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="210"/>
         <source>Default microphone</source>
         <translation>Microfone padrão</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="216"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="217"/>
         <source>Quick Output Selection (Headphones/Monitors)</source>
         <translation>Seleção rápida de saída (fones/monitores)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="224"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="225"/>
         <source>Remove (−)</source>
         <translation>Remover (−)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="240"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="241"/>
         <source>e.g. My Sony Headphones, Studio Speakers...</source>
         <translation>ex.: Meu fone Sony, Caixas do estúdio...</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="243"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="244"/>
         <source>Add to favorites (+)</source>
         <translation>Adicionar aos favoritos (+)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="247"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="248"/>
         <source>Custom name:</source>
         <translation>Nome personalizado:</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="248"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="249"/>
         <source>Device:</source>
         <translation>Dispositivo:</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="311"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="312"/>
         <source>Clear the shortcut</source>
         <translation>Limpar o atalho</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="324"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="325"/>
         <source>Video Controls</source>
         <translation>Controles de vídeo</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="325"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="326"/>
         <source>Recording</source>
         <translation>Gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="326"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="327"/>
         <source>Audio Controls</source>
         <translation>Controles de áudio</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="327"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="328"/>
         <source>Project</source>
         <translation>Projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="334"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="335"/>
         <source>Restore default shortcuts</source>
         <translation>Restaurar os atalhos padrão</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="353"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="354"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="359"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="360"/>
         <source>Save</source>
         <translation>Salvar</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="384"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="385"/>
         <source>Use the system default microphone</source>
         <translation>Usar o microfone padrão do sistema</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="442"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="444"/>
         <source>Missing fields</source>
         <translation>Campos não preenchidos</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="442"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="444"/>
         <source>Please give this output a name (e.g. Sony Headphones).</source>
         <translation>Dê um nome a esta saída (ex.: Fone Sony).</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="484"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="451"/>
+        <source>Duplicate profile</source>
+        <translation>Perfil duplicado</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="451"/>
+        <source>This audio output profile already exists.</source>
+        <translation>Este perfil de saída de áudio já existe.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="498"/>
         <source>Restart DubInstante to apply the language.</source>
         <translation>Reinicie o DubInstante para aplicar o idioma.</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="521"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="545"/>
         <source>None</source>
         <translation>Nenhum</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="544"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="568"/>
         <source>Play / Pause</source>
         <translation>Reproduzir / Pausar</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="545"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="569"/>
         <source>Back one frame (Previous)</source>
         <translation>Voltar um quadro (anterior)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="546"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="570"/>
         <source>Forward one frame (Next)</source>
         <translation>Avançar um quadro (próximo)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="547"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="571"/>
         <source>Back 5 seconds</source>
         <translation>Voltar 5 segundos</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="548"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="572"/>
         <source>Forward 5 seconds</source>
         <translation>Avançar 5 segundos</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="549"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="573"/>
         <source>Start recording</source>
         <translation>Iniciar gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="550"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="574"/>
         <source>Stop recording</source>
         <translation>Parar gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="552"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="576"/>
         <source>Add a comp cut</source>
         <extracomment>Comp: the assembly of the best parts of several takes; a cut splits it in two regions</extracomment>
         <translation>Adicionar um corte de comp</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="553"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="577"/>
         <source>Volume up</source>
         <translation>Aumentar volume</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="554"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="578"/>
         <source>Volume down</source>
         <translation>Diminuir volume</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="555"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="579"/>
         <source>Mute / Unmute</source>
         <translation>Silenciar / Reativar som</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="556"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="580"/>
         <source>Save the project</source>
         <translation>Salvar o projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="557"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="581"/>
         <source>Save as...</source>
         <translation>Salvar como...</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="558"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="582"/>
         <source>Open a project</source>
         <translation>Abrir um projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="559"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="583"/>
         <source>Open a video</source>
         <translation>Abrir um vídeo</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="560"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="584"/>
         <source>Export the dub</source>
         <translation>Exportar a dublagem</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="561"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="585"/>
         <source>Undo</source>
         <translation>Desfazer</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="562"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="586"/>
         <source>Redo</source>
         <translation>Refazer</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="563"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="587"/>
         <source>Go to start</source>
         <translation>Ir para o início</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="564"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="588"/>
         <source>Fullscreen (window)</source>
         <translation>Tela cheia (janela)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="593"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="617"/>
         <source>Press a key (click to cancel)</source>
         <translation>Pressione uma tecla (clique para cancelar)</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="631"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="655"/>
         <source>Shortcut conflict</source>
         <translation>Conflito de atalhos</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="632"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="656"/>
         <source>The shortcut &apos;%1&apos; is already assigned to &apos;%2&apos;.
 
 Reassign it to this action and free the other one?</source>
@@ -822,17 +832,17 @@ Reassign it to this action and free the other one?</source>
 Atribuí-lo a esta ação e liberar a outra?</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="695"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="719"/>
         <source>Restore defaults</source>
         <translation>Restaurar padrões</translation>
     </message>
     <message>
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="696"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="720"/>
         <source>Restore every shortcut to its default value?</source>
         <translation>Restaurar todos os atalhos para o valor padrão?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="747"/>
+        <location filename="../src/gui/GlobalSettingsDialog.cpp" line="771"/>
         <source>%n second(s)</source>
         <translation>
             <numerusform>%n segundo</numerusform>
@@ -849,230 +859,245 @@ Atribuí-lo a esta ação e liberar a outra?</translation>
         <translation>Digitação na banda</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="391"/>
+        <location filename="../src/gui/MainWindow.cpp" line="384"/>
         <source>Remove a band</source>
         <translation>Remover uma banda</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="391"/>
+        <location filename="../src/gui/MainWindow.cpp" line="384"/>
         <source>Add a band</source>
         <translation>Adicionar uma banda</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="545"/>
+        <location filename="../src/gui/MainWindow.cpp" line="542"/>
         <source>Back (1 frame)</source>
         <translation>Voltar (1 quadro)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="548"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1725"/>
+        <location filename="../src/gui/MainWindow.cpp" line="545"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1846"/>
         <source>PLAY</source>
         <translation>PLAY</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="552"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2718"/>
+        <location filename="../src/gui/MainWindow.cpp" line="549"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2906"/>
         <source>STOP</source>
         <translation>STOP</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="559"/>
+        <location filename="../src/gui/MainWindow.cpp" line="556"/>
         <source>Forward (1 frame)</source>
         <translation>Avançar (1 quadro)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="581"/>
+        <location filename="../src/gui/MainWindow.cpp" line="578"/>
         <source>Scroll Speed</source>
         <translation>Velocidade de rolagem</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="588"/>
+        <location filename="../src/gui/MainWindow.cpp" line="585"/>
         <source>Slower (-10%)</source>
         <translation>Mais lento (-10%)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="605"/>
+        <location filename="../src/gui/MainWindow.cpp" line="602"/>
         <source>Faster (+10%)</source>
         <translation>Mais rápido (+10%)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="648"/>
+        <location filename="../src/gui/MainWindow.cpp" line="644"/>
         <source>Mute / Unmute</source>
         <translation>Silenciar / Reativar som</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="655"/>
+        <location filename="../src/gui/MainWindow.cpp" line="651"/>
         <source>Volume down (-5%)</source>
         <translation>Diminuir volume (-5%)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="669"/>
+        <location filename="../src/gui/MainWindow.cpp" line="665"/>
         <source>Volume up (+5%)</source>
         <translation>Aumentar volume (+5%)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="687"/>
+        <location filename="../src/gui/MainWindow.cpp" line="683"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="706"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1886"/>
+        <location filename="../src/gui/MainWindow.cpp" line="701"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2007"/>
         <source>✅ Recording finished!</source>
         <translation>✅ Gravação concluída!</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="711"/>
+        <location filename="../src/gui/MainWindow.cpp" line="706"/>
         <source>▶ Listen</source>
         <translation>▶ Ouvir</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="720"/>
+        <location filename="../src/gui/MainWindow.cpp" line="715"/>
         <source>📤 Export</source>
         <translation>📤 Exportar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="768"/>
+        <location filename="../src/gui/MainWindow.cpp" line="779"/>
         <source>File</source>
         <translation>Arquivo</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="770"/>
+        <location filename="../src/gui/MainWindow.cpp" line="781"/>
         <source>Open a video</source>
         <translation>Abrir um vídeo</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="774"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1468"/>
+        <location filename="../src/gui/MainWindow.cpp" line="785"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1516"/>
         <source>Open a project</source>
         <translation>Abrir um projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="784"/>
+        <location filename="../src/gui/MainWindow.cpp" line="790"/>
+        <source>Recent files</source>
+        <translation>Arquivos recentes</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="805"/>
         <source>Export the dub...</source>
         <translation>Exportar a dublagem...</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="793"/>
+        <location filename="../src/gui/MainWindow.cpp" line="814"/>
         <source>Edit</source>
         <translation>Editar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="796"/>
-        <location filename="../src/gui/MainWindow.cpp" line="805"/>
+        <location filename="../src/gui/MainWindow.cpp" line="817"/>
+        <location filename="../src/gui/MainWindow.cpp" line="826"/>
         <source>Undo</source>
         <translation>Desfazer</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="800"/>
-        <location filename="../src/gui/MainWindow.cpp" line="808"/>
+        <location filename="../src/gui/MainWindow.cpp" line="821"/>
+        <location filename="../src/gui/MainWindow.cpp" line="829"/>
         <source>Redo</source>
         <translation>Refazer</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="805"/>
+        <location filename="../src/gui/MainWindow.cpp" line="826"/>
         <source>Undo: %1</source>
         <translation>Desfazer: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="808"/>
+        <location filename="../src/gui/MainWindow.cpp" line="829"/>
         <source>Redo: %1</source>
         <translation>Refazer: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="816"/>
+        <location filename="../src/gui/MainWindow.cpp" line="837"/>
         <source>Fullscreen while recording</source>
         <translation>Tela cheia durante a gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="820"/>
+        <location filename="../src/gui/MainWindow.cpp" line="841"/>
         <source>Fullscreen (window)</source>
         <translation>Tela cheia (janela)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="828"/>
+        <location filename="../src/gui/MainWindow.cpp" line="847"/>
+        <source>SMPTE timecode (HH:MM:SS:FF)</source>
+        <translation>Timecode SMPTE (HH:MM:SS:FF)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="859"/>
         <source>Global settings</source>
         <translation>Configurações gerais</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="833"/>
+        <location filename="../src/gui/MainWindow.cpp" line="864"/>
         <source>Rythmo Band</source>
         <extracomment>The scrolling dialogue band of French-style dubbing (&quot;bande rythmo&quot;)</extracomment>
         <translation>Banda rythmo</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="837"/>
+        <location filename="../src/gui/MainWindow.cpp" line="868"/>
         <source>Remove a band (−)</source>
         <translation>Remover uma banda (−)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="842"/>
+        <location filename="../src/gui/MainWindow.cpp" line="873"/>
         <source>Add a band (+)</source>
         <translation>Adicionar uma banda (+)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="849"/>
+        <location filename="../src/gui/MainWindow.cpp" line="880"/>
+        <source>Anti-domino editing mode</source>
+        <translation>Modo de edição antidominó</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="887"/>
         <source>Customize</source>
         <translation>Personalizar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="920"/>
+        <location filename="../src/gui/MainWindow.cpp" line="958"/>
         <source>Take editing</source>
         <extracomment>Undo step: choosing which recorded take is heard where</extracomment>
         <translation>Edição de takes</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1089"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2106"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1127"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2227"/>
         <source>Track %1</source>
         <translation>Faixa %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1249"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1293"/>
         <source>Open</source>
         <translation>Abrir</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1250"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1294"/>
         <source>Video files (%1);;All files (*)</source>
         <translation>Arquivos de vídeo (%1);;Todos os arquivos (*)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1298"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1342"/>
         <source>Save</source>
         <translation>Salvar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1299"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1343"/>
         <source>Include the video in the archive?
 (This creates a .zip file)</source>
         <translation>Incluir o vídeo no pacote?
 (Isso cria um arquivo .zip)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1311"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1355"/>
         <source>Save the project</source>
         <translation>Salvar o projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1353"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1397"/>
         <source>The project will be saved when the take ends.</source>
         <translation>O projeto será salvo quando o take terminar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1377"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1426"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1457"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1508"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1538"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1555"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1565"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2147"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1421"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1472"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1505"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1628"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1658"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1675"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1685"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2268"/>
         <source>Error</source>
         <translation>Erro</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1378"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1422"/>
         <source>Could not copy recording %1 to:
 %2
 
@@ -1083,80 +1108,98 @@ Check the disk space or the permissions. The project was not saved.</source>
 Verifique o espaço em disco ou as permissões. O projeto não foi salvo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1393"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1437"/>
         <source>Save error</source>
         <translation>Erro ao salvar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1400"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1444"/>
         <source>Creating the ZIP archive...
 This can take a few minutes depending on the video size.</source>
         <translation>Criando o arquivo ZIP...
 Isso pode levar alguns minutos, dependendo do tamanho do vídeo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1423"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1455"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1469"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1503"/>
         <source>Project saved</source>
         <translation>Projeto salvo</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1428"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1474"/>
         <source>Could not create the ZIP archive.
 Check the disk space or the permissions.</source>
         <translation>Não foi possível criar o arquivo ZIP.
 Verifique o espaço em disco ou as permissões.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1458"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1506"/>
         <source>Could not save the project.</source>
         <translation>Não foi possível salvar o projeto.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1469"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1517"/>
         <source>DubInstante projects (*.dbi *.zip);;Project (*.dbi);;Archive (*.zip)</source>
         <translation>Projetos do DubInstante (*.dbi *.zip);;Projeto (*.dbi);;Pacote (*.zip)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1509"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1528"/>
+        <source>Project file not found:
+%1</source>
+        <translation>Arquivo de projeto não encontrado:
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="1563"/>
+        <source>No recent projects</source>
+        <translation>Nenhum projeto recente</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="1581"/>
+        <source>Clear recent files</source>
+        <translation>Limpar arquivos recentes</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="1629"/>
         <source>Could not create the temporary extraction folder.</source>
         <translation>Não foi possível criar a pasta temporária de extração.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1519"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1639"/>
         <source>Extracting the archive...
 This can take a few minutes depending on the video size.</source>
         <translation>Extraindo o pacote...
 Isso pode levar alguns minutos, dependendo do tamanho do vídeo.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1556"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1676"/>
         <source>This archive holds several projects and none is named after the archive (%1).</source>
         <translation>Este pacote contém vários projetos e nenhum tem o nome do pacote (%1).</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1566"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1686"/>
         <source>The file is corrupted or from an incompatible version.</source>
         <translation>O arquivo está corrompido ou é de uma versão incompatível.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1627"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1747"/>
         <source>The video was not found. Please locate it.</source>
         <translation>O vídeo não foi encontrado. Indique onde ele está.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1685"/>
-        <location filename="../src/gui/MainWindow.cpp" line="1692"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1527"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1805"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1812"/>
         <source>Project</source>
         <translation>Projeto</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1686"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1806"/>
         <source>This project refers to files outside its folder. They were ignored for safety.</source>
         <translation>Este projeto faz referência a arquivos fora da pasta dele. Eles foram ignorados por segurança.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/MainWindow.cpp" line="1693"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1813"/>
         <source>%n take(s) of this project were not found in its audio folder and were not loaded. Saving now would remove them from the project.</source>
         <translation>
             <numerusform>%n take deste projeto não foi encontrado na pasta de áudio e não foi carregado. Salvar agora o removeria do projeto.</numerusform>
@@ -1164,99 +1207,99 @@ Isso pode levar alguns minutos, dependendo do tamanho do vídeo.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1700"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1820"/>
         <source>Project loaded</source>
         <translation>Projeto carregado</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1761"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1882"/>
         <source>Load a video before recording.</source>
         <translation>Carregue um vídeo antes de gravar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1772"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1893"/>
         <source>Finishing the previous take…</source>
         <translation>Finalizando o take anterior…</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1799"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1920"/>
         <source>CANCEL</source>
         <translation>CANCELAR</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1876"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2652"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2666"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1997"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2840"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2854"/>
         <source>Recording</source>
         <translation>Gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1894"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2015"/>
         <source>Recording finished, but track %1 produced no audio. Check the selected microphone.</source>
         <translation>Gravação concluída, mas a faixa %1 não gerou áudio. Verifique o microfone selecionado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1896"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2017"/>
         <source>Recording finished, but tracks %1 produced no audio. Check the selected microphone.</source>
         <translation>Gravação concluída, mas as faixas %1 não geraram áudio. Verifique o microfone selecionado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2070"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2742"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2191"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2930"/>
         <source>Export in progress</source>
         <translation>Exportação em andamento</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2071"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2192"/>
         <source>The export reads the current takes. Wait for it to finish or cancel it before going on.</source>
         <translation>A exportação lê os takes atuais. Aguarde a conclusão ou cancele-a antes de continuar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2079"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2200"/>
         <source>No video loaded.</source>
         <translation>Nenhum vídeo carregado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2111"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2232"/>
         <source>No audio recording to export.</source>
         <translation>Nenhuma gravação de áudio para exportar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2117"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2238"/>
         <source>Takes are missing for: %1.
 Export without them?</source>
         <translation>Faltam takes em: %1.
 Exportar sem eles?</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2347"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2492"/>
         <source>Settings updated</source>
         <translation>Configurações atualizadas</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2373"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2518"/>
         <source>Recovery</source>
         <translation>Recuperação</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2374"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2519"/>
         <source>An autosave from %1 was found. DubInstante probably closed unexpectedly.
 Restore this work?</source>
         <translation>Foi encontrado um salvamento automático de %1. O DubInstante provavelmente foi fechado inesperadamente.
 Restaurar este trabalho?</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2382"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2527"/>
         <source>Restore</source>
         <translation>Restaurar</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2384"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2529"/>
         <source>Ignore</source>
         <translation>Ignorar</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/MainWindow.cpp" line="2400"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2545"/>
         <source>Project restored. %n recording(s) not found.</source>
         <translation>
             <numerusform>Projeto restaurado. %n gravação não encontrada.</numerusform>
@@ -1264,119 +1307,130 @@ Restaurar este trabalho?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2404"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2549"/>
         <source>Project restored</source>
         <translation>Projeto restaurado</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2453"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2598"/>
         <source>Unsaved changes</source>
         <translation>Alterações não salvas</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2454"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2599"/>
         <source>The project was modified. Save it before going on?</source>
         <translation>O projeto foi modificado. Salvar antes de continuar?</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2534"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2679"/>
         <source>Autosave to cache done</source>
         <translation>Salvamento automático no cache concluído</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2573"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2713"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2744"/>
+        <source>Audio output &quot;%1&quot; is disconnected — using system default</source>
+        <translation>A saída de áudio &quot;%1&quot; está desconectada — usando o padrão do sistema</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="2740"/>
         <source>Audio output: %1</source>
         <translation>Saída de áudio: %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2592"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2766"/>
         <source>No profile set up</source>
         <translation>Nenhum perfil configurado</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2616"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2786"/>
+        <source> [disconnected]</source>
+        <translation> [desconectado]</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/MainWindow.cpp" line="2803"/>
         <source>Manage outputs...</source>
         <translation>Gerenciar saídas...</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2653"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2841"/>
         <source>No track is armed. Arm at least one track before recording.</source>
         <translation>Nenhuma faixa armada. Arme pelo menos uma faixa antes de gravar.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2667"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2855"/>
         <source>Track %1 is armed but no microphone is selected.</source>
         <translation>A faixa %1 está armada, mas nenhum microfone foi selecionado.</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2743"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2931"/>
         <source>An export is in progress. Quitting now will stop it and delete the incomplete file.
 Quit anyway?</source>
         <translation>Há uma exportação em andamento. Sair agora vai interrompê-la e excluir o arquivo incompleto.
 Sair mesmo assim?</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="639"/>
+        <location filename="../src/gui/MainWindow.cpp" line="635"/>
         <source>Master Vol</source>
         <translation>Vol. geral</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="728"/>
+        <location filename="../src/gui/MainWindow.cpp" line="723"/>
         <source>✕</source>
         <translation>✕</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="779"/>
+        <location filename="../src/gui/MainWindow.cpp" line="800"/>
         <source>Save .dbi / .zip</source>
         <translation>Salvar .dbi / .zip</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="814"/>
+        <location filename="../src/gui/MainWindow.cpp" line="835"/>
         <source>Application</source>
         <translation>Aplicativo</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="853"/>
+        <location filename="../src/gui/MainWindow.cpp" line="891"/>
         <source>Audio</source>
         <translation>Áudio</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1306"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1350"/>
         <source>DubInstante Archive (*.zip)</source>
         <translation>Pacote do DubInstante (*.zip)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1307"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1351"/>
         <source>DubInstante Project (*.dbi)</source>
         <translation>Projeto do DubInstante (*.dbi)</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1626"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1746"/>
         <source>Relink</source>
         <translation>Revincular</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1722"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1843"/>
         <source>PAUSE</source>
         <translation>PAUSA</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="1760"/>
+        <location filename="../src/gui/MainWindow.cpp" line="1881"/>
         <source>Dubbing</source>
         <translation>Dublagem</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2058"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2060"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2079"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2085"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2111"/>
-        <location filename="../src/gui/MainWindow.cpp" line="2116"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2179"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2181"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2200"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2206"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2232"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2237"/>
         <source>Export</source>
         <translation>Exportação</translation>
     </message>
     <message>
-        <location filename="../src/gui/MainWindow.cpp" line="2433"/>
+        <location filename="../src/gui/MainWindow.cpp" line="2578"/>
         <source>REC GLOBAL</source>
         <extracomment>Record button: records every armed track at once</extracomment>
         <translation>REC GLOBAL</translation>
@@ -1548,12 +1602,12 @@ O pacote precisa de cerca de %1 MB livres.</translation>
 <context>
     <name>TakeTimeline</name>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="259"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="282"/>
         <source>Track %1</source>
         <translation>Faixa %1</translation>
     </message>
     <message numerus="yes">
-        <location filename="../src/gui/TakeTimeline.cpp" line="264"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="287"/>
         <source>%n take(s)</source>
         <extracomment>A take is one recording pass of a track (audio, not a film shot)</extracomment>
         <translation>
@@ -1562,54 +1616,54 @@ O pacote precisa de cerca de %1 MB livres.</translation>
         </translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="275"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="298"/>
         <source>No take: arm the track and start recording</source>
         <translation>Nenhum take: arme a faixa e inicie a gravação</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="289"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="312"/>
         <source>T%1</source>
         <extracomment>Very short &quot;Take %1&quot;, drawn inside small timeline blocks</extracomment>
         <translation>T%1</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="305"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="328"/>
         <source>Take %1</source>
         <translation>Take %1</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="422"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="449"/>
         <source>Remove the cut</source>
         <translation>Remover o corte</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="428"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="455"/>
         <source>Cut here</source>
         <translation>Cortar aqui</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="436"/>
-        <location filename="../src/gui/TakeTimeline.cpp" line="453"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="463"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="480"/>
         <source>Delete take %1…</source>
         <translation>Excluir o take %1…</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="442"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="469"/>
         <source>Use this take here</source>
         <translation>Usar este take aqui</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="448"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="475"/>
         <source>Listen from the start of the take</source>
         <translation>Ouvir desde o início do take</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="461"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="488"/>
         <source>Delete the take</source>
         <translation>Excluir o take</translation>
     </message>
     <message>
-        <location filename="../src/gui/TakeTimeline.cpp" line="462"/>
+        <location filename="../src/gui/TakeTimeline.cpp" line="489"/>
         <source>Delete take %1 from track %2?
 The regions where it was heard go back to the previous take.</source>
         <translation>Excluir o take %1 da faixa %2?
@@ -1748,7 +1802,7 @@ Os trechos onde ele era ouvido voltam para o take anterior.</translation>
     </message>
     <message>
         <location filename="../src/gui/TrackWidget.cpp" line="74"/>
-        <location filename="../src/gui/TrackWidget.cpp" line="162"/>
+        <location filename="../src/gui/TrackWidget.cpp" line="167"/>
         <source>No input</source>
         <translation>Sem entrada</translation>
     </message>
@@ -1758,12 +1812,12 @@ Os trechos onde ele era ouvido voltam para o take anterior.</translation>
         <translation>VOL:</translation>
     </message>
     <message>
-        <location filename="../src/gui/TrackWidget.cpp" line="172"/>
+        <location filename="../src/gui/TrackWidget.cpp" line="177"/>
         <source>REC</source>
         <translation>REC</translation>
     </message>
     <message>
-        <location filename="../src/gui/TrackWidget.cpp" line="178"/>
+        <location filename="../src/gui/TrackWidget.cpp" line="183"/>
         <source>PLAYBACK</source>
         <translation>REPROD.</translation>
     </message>

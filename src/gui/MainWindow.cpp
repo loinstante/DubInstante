@@ -161,20 +161,13 @@ MainWindow::MainWindow(QWidget *parent)
   // Create initial track (always start with 1)
   setTrackCount(1);
 
-  // Restore preferred active audio output device
-  QString activeProfile = SettingsManager::instance().activeOutputProfile();
-  if (!activeProfile.isEmpty()) {
-    QStringList parts = activeProfile.split("|");
-    if (parts.size() >= 2) {
-      QString devDesc = parts[1];
-      for (const QAudioDevice &device : QMediaDevices::audioOutputs()) {
-        if (device.description() == devDesc) {
-          m_playbackEngine->setAudioDevice(device);
-          break;
-        }
-      }
-    }
-  }
+  // Restore preferred active audio output device and watch hot-plug changes
+  m_mediaDevices = new QMediaDevices(this);
+  connect(m_mediaDevices, &QMediaDevices::audioOutputsChanged, this, [this]() {
+    updateAudioMenu();
+    restoreActiveAudioProfile();
+  });
+  restoreActiveAudioProfile();
 
   // Window configuration
   updateWindowTitle();
@@ -405,6 +398,8 @@ void MainWindow::updateEditActions() {
   m_actionRedo->setEnabled(idle && m_undoStack->canRedo());
   m_actionOpenMp4->setEnabled(idle);
   m_actionLoadProject->setEnabled(idle);
+  if (m_recentFilesMenu)
+    m_recentFilesMenu->setEnabled(idle);
   m_actionManualExport->setEnabled(idle);
 }
 
@@ -792,6 +787,16 @@ void MainWindow::createMenus() {
           &MainWindow::onLoadProject);
   filesMenu->addAction(m_actionLoadProject);
 
+  m_recentFilesMenu = filesMenu->addMenu(tr("Recent files"));
+  m_recentFilesMenu->installEventFilter(this);
+  connect(filesMenu, &QMenu::hovered, this, [this](QAction *action) {
+    if (m_recentFilesMenu && m_recentFilesMenu->isVisible() &&
+        action != m_recentFilesMenu->menuAction()) {
+      m_recentFilesMenu->hide();
+    }
+  });
+  rebuildRecentFilesMenu();
+
   m_actionSaveProject = new QAction(tr("Save .dbi / .zip"), this);
   connect(m_actionSaveProject, &QAction::triggered, this,
           &MainWindow::onSaveProject);
@@ -839,6 +844,16 @@ void MainWindow::createMenus() {
           &MainWindow::toggleWindowFullScreen);
   appMenu->addAction(m_actionWindowFullScreen);
 
+  m_actionSmpteTimecode = new QAction(tr("SMPTE timecode (HH:MM:SS:FF)"), this);
+  m_actionSmpteTimecode->setCheckable(true);
+  m_actionSmpteTimecode->setChecked(SettingsManager::instance().smpteTimecode());
+  connect(m_actionSmpteTimecode, &QAction::toggled, this, [this](bool checked) {
+    SettingsManager::instance().setSmpteTimecode(checked);
+    updateTimeLabel();
+  });
+  appMenu->addAction(m_actionSmpteTimecode);
+  updateTimeLabel();
+
 
 
   m_actionGlobalSettings = new QAction(tr("Global settings"), this);
@@ -861,6 +876,13 @@ void MainWindow::createMenus() {
   rythmoMenu->addAction(actionAddTrack);
 
   rythmoMenu->addSeparator();
+
+  m_actionAntiDomino = new QAction(tr("Anti-domino editing mode"), this);
+  m_actionAntiDomino->setCheckable(true);
+  m_actionAntiDomino->setChecked(SettingsManager::instance().rythmoAntiDomino());
+  connect(m_actionAntiDomino, &QAction::toggled, this,
+          &MainWindow::applyAntiDominoMode);
+  rythmoMenu->addAction(m_actionAntiDomino);
 
   m_actionPersonalizeRythmo = new QAction(tr("Customize"), this);
   rythmoMenu->addAction(m_actionPersonalizeRythmo);
@@ -1107,7 +1129,11 @@ void MainWindow::setTrackCount(int count) {
     m_tracksLayout->addWidget(panel);
 
     m_takeTracks.append(TakeTrack());
-    m_trackPlayers.append(new TrackPlayer(m_playbackEngine->audioDevice(), this));
+    TrackPlayer *player = new TrackPlayer(
+        m_activeAudioOutput.isNull() ? m_playbackEngine->audioDevice()
+                                     : m_activeAudioOutput,
+        this);
+    m_trackPlayers.append(player);
 
     connect(panel, &TrackWidget::volumeChanged, this, [this, idx](int vol) {
         if (idx < m_trackPlayers.size()) {
@@ -1218,6 +1244,8 @@ void MainWindow::connectTrack(int index) {
   // Disconnect any existing connections on this widget to prevent duplicates
   disconnect(widget, nullptr, this, nullptr);
   disconnect(widget, nullptr, m_playbackEngine, nullptr);
+
+  widget->setAntiDominoMode(SettingsManager::instance().rythmoAntiDomino());
 
   // Seek and play
   connect(widget, &RythmoWidget::seekRequested, m_playbackEngine,
@@ -1434,6 +1462,8 @@ void MainWindow::saveProjectTo(const QString &fileName, bool saveWithVideo) {
               if (result) {
                 discardAutosave();
                 m_currentProjectPath = fileName;
+                SettingsManager::instance().addRecentProject(fileName);
+                rebuildRecentFilesMenu();
                 setDirty(false);
                 updateWindowTitle();
                 statusBar()->showMessage(tr("Project saved"), 3000);
@@ -1466,6 +1496,8 @@ void MainWindow::saveProjectTo(const QString &fileName, bool saveWithVideo) {
       }
       discardAutosave();
       m_currentProjectPath = fileName;
+      SettingsManager::instance().addRecentProject(fileName);
+      rebuildRecentFilesMenu();
       setDirty(false);
       updateWindowTitle();
       statusBar()->showMessage(tr("Project saved"), 3000);
@@ -1487,6 +1519,17 @@ void MainWindow::onLoadProject() {
   if (fileName.isEmpty())
     return;
 
+  openProjectPath(fileName);
+}
+
+void MainWindow::openProjectPath(const QString &fileName) {
+  if (!QFileInfo::exists(fileName)) {
+    QMessageBox::warning(this, tr("Project"),
+                         tr("Project file not found:\n%1")
+                             .arg(QDir::toNativeSeparators(fileName)));
+    return;
+  }
+
   const bool isArchive = fileName.endsWith(".zip", Qt::CaseInsensitive);
   std::unique_ptr<QTemporaryDir> workDir;
   QString projectFile = fileName;
@@ -1504,8 +1547,69 @@ void MainWindow::onLoadProject() {
   m_archiveWorkDir = std::move(workDir);
   // A later save must rewrite the archive, not the extracted temp .dbi
   m_currentProjectPath = fileName;
+  SettingsManager::instance().addRecentProject(fileName);
+  rebuildRecentFilesMenu();
   setDirty(false);
   updateWindowTitle();
+}
+
+void MainWindow::rebuildRecentFilesMenu() {
+  if (!m_recentFilesMenu)
+    return;
+
+  m_recentFilesMenu->clear();
+  const QStringList recent = SettingsManager::instance().recentProjects();
+  if (recent.isEmpty()) {
+    QAction *emptyAction = m_recentFilesMenu->addAction(tr("No recent projects"));
+    emptyAction->setEnabled(false);
+    return;
+  }
+
+  for (const QString &path : recent) {
+    const QFileInfo fi(path);
+    QAction *action = m_recentFilesMenu->addAction(fi.fileName());
+    action->setToolTip(QDir::toNativeSeparators(path));
+    action->setStatusTip(QDir::toNativeSeparators(path));
+    connect(action, &QAction::triggered, this, [this, path]() {
+      if (exportLocksTakes() || !maybeSaveChanges())
+        return;
+      openProjectPath(path);
+    });
+  }
+
+  m_recentFilesMenu->addSeparator();
+  QAction *clearAction = m_recentFilesMenu->addAction(tr("Clear recent files"));
+  connect(clearAction, &QAction::triggered, this, [this]() {
+    SettingsManager::instance().clearRecentProjects();
+    rebuildRecentFilesMenu();
+  });
+}
+
+QString MainWindow::formatTimecode(qint64 ms) const {
+  if (SettingsManager::instance().smpteTimecode()) {
+    const double fps = m_playbackEngine ? m_playbackEngine->videoFrameRate() : 0.0;
+    return TimeFormatter::formatSMPTE(ms, fps > 0.0 ? fps : 25.0);
+  }
+  return TimeFormatter::format(ms);
+}
+
+void MainWindow::updateTimeLabel() {
+  if (!m_timeLabel)
+    return;
+  const qint64 position = m_playbackEngine ? m_playbackEngine->position() : 0;
+  const qint64 duration = m_playbackEngine ? m_playbackEngine->duration() : 0;
+  m_timeLabel->setText(formatTimecode(position) + " / " + formatTimecode(duration));
+}
+
+void MainWindow::applyAntiDominoMode(bool enabled) {
+  SettingsManager::instance().setRythmoAntiDomino(enabled);
+  if (!m_rythmoOverlay)
+    return;
+  for (int i = 0; i < m_rythmoOverlay->trackCount(); ++i) {
+    if (RythmoWidget *widget = m_rythmoOverlay->track(i)) {
+      widget->setAntiDominoMode(enabled);
+    }
+  }
 }
 
 QString MainWindow::extractProjectArchive(
@@ -1724,12 +1828,13 @@ bool MainWindow::loadProjectFrom(const QString &path, bool strictRelative) {
 void MainWindow::onPositionChanged(qint64 position) {
   m_takeTimeline->setPosition(position);
 
-  m_timeLabel->setText(TimeFormatter::format(position) + " / " +
-                       TimeFormatter::format(m_playbackEngine->duration()));
+  m_timeLabel->setText(formatTimecode(position) + " / " +
+                       formatTimecode(m_playbackEngine->duration()));
 }
 
 void MainWindow::onDurationChanged(qint64 duration) {
   m_takeTimeline->setDuration(duration);
+  updateTimeLabel();
 }
 
 void MainWindow::onPlaybackStateChanged(QMediaPlayer::PlaybackState state) {
@@ -2187,6 +2292,21 @@ bool MainWindow::event(QEvent *event) {
 }
 
 bool MainWindow::eventFilter(QObject *watched, QEvent *event) {
+  if (watched == m_recentFilesMenu && event->type() == QEvent::Leave) {
+    const QPoint globalPos = QCursor::pos();
+    bool overTrigger = false;
+    if (QMenu *parentMenu =
+            qobject_cast<QMenu *>(m_recentFilesMenu->parentWidget())) {
+      const QRect actionRect =
+          parentMenu->actionGeometry(m_recentFilesMenu->menuAction());
+      overTrigger =
+          QRect(parentMenu->mapToGlobal(actionRect.topLeft()), actionRect.size())
+              .contains(globalPos);
+    }
+    if (!m_recentFilesMenu->frameGeometry().contains(globalPos) && !overTrigger) {
+      m_recentFilesMenu->hide();
+    }
+  }
   if (event->type() == QEvent::Resize) {
     if (watched->objectName() == "videoFrame") {
       QFrame *frame = qobject_cast<QFrame *>(watched);
@@ -2334,7 +2454,11 @@ void MainWindow::keyPressEvent(QKeyEvent *event) {
 // =============================================================================
 
 void MainWindow::onOpenGlobalSettings() {
-  GlobalSettingsDialog dialog(this, 0);
+  openGlobalSettings(0);
+}
+
+void MainWindow::openGlobalSettings(int initialTab) {
+  GlobalSettingsDialog dialog(this, initialTab);
   if (dialog.exec() == QDialog::Accepted) {
     SettingsManager &sm = SettingsManager::instance();
     
@@ -2348,8 +2472,9 @@ void MainWindow::onOpenGlobalSettings() {
     }
     
     
-    // Update dynamic audio menu
+    // Update dynamic audio menu and re-apply active profile
     updateAudioMenu();
+    restoreActiveAudioProfile();
     
     // Apply default global microphone to empty input devices
     QString defaultMic = sm.defaultMicrophone();
@@ -2555,42 +2680,70 @@ void MainWindow::onAutoSaveTriggered() {
   }
 }
 
+void MainWindow::applyAudioOutputDevice(const QAudioDevice &device) {
+  m_activeAudioOutput = device;
+  m_playbackEngine->setAudioDevice(device);
+  for (TrackPlayer *player : m_trackPlayers) {
+    player->setDevice(device);
+  }
+}
+
+void MainWindow::restoreActiveAudioProfile() {
+  const QString activeProfile = SettingsManager::instance().activeOutputProfile();
+  if (activeProfile.isEmpty()) {
+    return;
+  }
+
+  QString label;
+  QString devDesc;
+  if (!SettingsManager::parseOutputProfile(activeProfile, label, devDesc)) {
+    return;
+  }
+
+  for (const QAudioDevice &device : QMediaDevices::audioOutputs()) {
+    if (device.description() == devDesc) {
+      applyAudioOutputDevice(device);
+      return;
+    }
+  }
+
+  applyAudioOutputDevice(QMediaDevices::defaultAudioOutput());
+  if (statusBar()) {
+    statusBar()->showMessage(
+        tr("Audio output \"%1\" is disconnected — using system default").arg(label),
+        4000);
+  }
+}
+
 void MainWindow::onOutputDeviceTriggered(QAction *action) {
   if (!action) return;
 
-  QString devDesc = action->data().toString();
-  QList<QAudioDevice> availableDevices = QMediaDevices::audioOutputs();
-  QAudioDevice targetDevice;
+  const QString pref = action->data().toString();
+  QString label;
+  QString devDesc;
+  if (!SettingsManager::parseOutputProfile(pref, label, devDesc)) {
+    return;
+  }
 
-  for (const QAudioDevice &device : availableDevices) {
+  SettingsManager::instance().setActiveOutputProfile(pref);
+
+  QAudioDevice targetDevice;
+  for (const QAudioDevice &device : QMediaDevices::audioOutputs()) {
     if (device.description() == devDesc) {
       targetDevice = device;
       break;
     }
   }
 
-  if (targetDevice.isNull()) {
-    targetDevice = QMediaDevices::defaultAudioOutput();
+  if (!targetDevice.isNull()) {
+    applyAudioOutputDevice(targetDevice);
+    statusBar()->showMessage(tr("Audio output: %1").arg(label), 3000);
+  } else {
+    applyAudioOutputDevice(QMediaDevices::defaultAudioOutput());
+    statusBar()->showMessage(
+        tr("Audio output \"%1\" is disconnected — using system default").arg(label),
+        4000);
   }
-
-  m_playbackEngine->setAudioDevice(targetDevice);
-
-  // Takes play on the same device
-  for (TrackPlayer *player : m_trackPlayers) {
-      player->setDevice(targetDevice);
-  }
-
-  // Update SettingsManager with currently active profile
-  SettingsManager &sm = SettingsManager::instance();
-  for (const QString &pref : sm.preferredOutputs()) {
-    QStringList parts = pref.split("|");
-    if (parts.size() >= 2 && parts[1] == devDesc) {
-      sm.setActiveOutputProfile(pref);
-      break;
-    }
-  }
-
-  statusBar()->showMessage(tr("Audio output: %1").arg(action->text()), 3000);
 }
 
 void MainWindow::updateAudioMenu() {
@@ -2605,36 +2758,51 @@ void MainWindow::updateAudioMenu() {
   m_audioMenu->clear();
 
   SettingsManager &sm = SettingsManager::instance();
-  QStringList preferred = sm.preferredOutputs();
-  QString activeProfile = sm.activeOutputProfile();
+  const QStringList preferred = sm.preferredOutputs();
+  const QString activeProfile = sm.activeOutputProfile();
+  const QList<QAudioDevice> availableDevices = QMediaDevices::audioOutputs();
 
   if (preferred.isEmpty()) {
     QAction *emptyAction = m_audioMenu->addAction(tr("No profile set up"));
     emptyAction->setEnabled(false);
   } else {
     for (const QString &pref : preferred) {
-      QStringList parts = pref.split("|");
-      if (parts.size() >= 2) {
-        QString label = parts[0];
-        QString devDesc = parts[1];
+      QString label;
+      QString devDesc;
+      if (!SettingsManager::parseOutputProfile(pref, label, devDesc)) {
+        continue;
+      }
 
-        QAction *action = new QAction(QString("%1 (%2)").arg(label, devDesc), m_audioMenu);
-        action->setCheckable(true);
-        action->setData(devDesc);
-
-        m_audioMenu->addAction(action);
-        m_outputDevicesGroup->addAction(action);
-
-        if (pref == activeProfile) {
-          action->setChecked(true);
+      bool connected = false;
+      for (const QAudioDevice &device : availableDevices) {
+        if (device.description() == devDesc) {
+          connected = true;
+          break;
         }
+      }
+
+      QString text = QString("%1 (%2)").arg(label, devDesc);
+      if (!connected) {
+        text += tr(" [disconnected]");
+      }
+
+      QAction *action = new QAction(text, m_audioMenu);
+      action->setCheckable(true);
+      action->setData(pref);
+
+      m_audioMenu->addAction(action);
+      m_outputDevicesGroup->addAction(action);
+
+      if (pref == activeProfile) {
+        action->setChecked(true);
       }
     }
   }
 
   m_audioMenu->addSeparator();
   QAction *configAction = m_audioMenu->addAction(tr("Manage outputs..."));
-  connect(configAction, &QAction::triggered, this, &MainWindow::onOpenGlobalSettings);
+  connect(configAction, &QAction::triggered, this,
+          [this]() { openGlobalSettings(1); });
 }
 
 // =============================================================================

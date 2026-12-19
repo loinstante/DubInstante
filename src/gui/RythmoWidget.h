@@ -59,6 +59,10 @@ public:
   void setEditable(bool editable);
   bool isEditable() const;
 
+  /** @brief Enable/disable anti-domino mode (replace spaces / erase in place). */
+  void setAntiDominoMode(bool enabled);
+  bool isAntiDominoMode() const;
+
 signals:
   void textChanged(const QString &text);
 
@@ -143,6 +147,7 @@ private:
   double m_charMs;
   bool m_isPlaying;
   bool m_editable;
+  bool m_antiDomino = true;
 
   // Visual configuration
   RythmoTrackStyle m_style;

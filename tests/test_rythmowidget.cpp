@@ -103,5 +103,126 @@ int main(int argc, char *argv[]) {
     CHECK(waitForSeek(w) == 0);
   }
 
+  // --- 5. Anti-domino mode (enabled by default): typing consumes spaces ---
+  {
+    RythmoWidget w;
+    CHECK(w.isAntiDominoMode());
+    w.setCharMs(100.0);
+    w.setText("Hi    World");
+    w.sync(200); // index 2 (first space after "Hi")
+
+    int textChanges = 0;
+    QObject::connect(&w, &RythmoWidget::textChanged, &w,
+                     [&textChanges]() { ++textChanges; });
+
+    // Single printable characters overwrite adjacent spaces without shifting
+    press(w, 0, "!");
+    CHECK(w.text() == "Hi!   World");
+    CHECK(w.text().indexOf("World") == 6);
+    press(w, 0, "?");
+    CHECK(w.text() == "Hi!?  World");
+    CHECK(w.text().indexOf("World") == 6);
+    CHECK(waitForSeek(w) == 400);
+    CHECK(textChanges == 2);
+
+    // Multi-char input consumes remaining spaces then falls back to insert
+    press(w, 0, "XYZ");
+    CHECK(w.text() == "Hi!?XYZWorld");
+    CHECK(waitForSeek(w) == 700);
+    CHECK(textChanges == 3);
+
+    // Typing past end pads with spaces and appends
+    w.setText("ab");
+    w.sync(500); // index 5
+    press(w, 0, "z");
+    CHECK(w.text() == "ab   z");
+    CHECK(waitForSeek(w) == 600);
+  }
+
+  // --- 6. Anti-domino mode: typing in middle of a word inserts (fallback) ---
+  {
+    RythmoWidget w;
+    w.setCharMs(100.0);
+    w.setText("Hllo World");
+    w.sync(100); // index 1 ('l', non-space)
+    press(w, 0, "e");
+    CHECK(w.text() == "Hello World");
+    CHECK(waitForSeek(w) == 200);
+  }
+
+  // --- 7. Anti-domino mode: Backspace replaces in middle, removes at end ---
+  {
+    RythmoWidget w;
+    w.setCharMs(100.0);
+    w.setText("abc def");
+    w.sync(200); // index 2 (will erase index 1: 'b')
+
+    press(w, Qt::Key_Backspace);
+    CHECK(w.text() == "a c def");
+    CHECK(w.text().indexOf("def") == 4);
+    CHECK(waitForSeek(w) == 100);
+
+    // Backspace at exact end of text removes the last character cleanly
+    w.sync(w.text().length() * 100);
+    press(w, Qt::Key_Backspace);
+    CHECK(w.text() == "a c de");
+    CHECK(waitForSeek(w) == 600);
+
+    // Backspace beyond end of text only moves cursor back without changing text
+    int textChanges = 0;
+    QObject::connect(&w, &RythmoWidget::textChanged, &w,
+                     [&textChanges]() { ++textChanges; });
+    w.sync(900); // beyond length 6
+    press(w, Qt::Key_Backspace);
+    CHECK(w.text() == "a c de");
+    CHECK(textChanges == 0);
+    CHECK(waitForSeek(w) == 800);
+  }
+
+  // --- 8. Anti-domino mode: Delete replaces in middle, removes at end ---
+  {
+    RythmoWidget w;
+    w.setCharMs(100.0);
+    w.setText("abc def");
+    w.sync(100); // index 1 ('b')
+
+    press(w, Qt::Key_Delete);
+    CHECK(w.text() == "a c def");
+    CHECK(w.text().indexOf("def") == 4);
+
+    // Delete on the last character removes it cleanly
+    w.sync((w.text().length() - 1) * 100);
+    press(w, Qt::Key_Delete);
+    CHECK(w.text() == "a c de");
+  }
+
+  // --- 9. Classic mode (anti-domino disabled): insert/remove shift text ---
+  {
+    RythmoWidget w;
+    w.setAntiDominoMode(false);
+    CHECK(!w.isAntiDominoMode());
+    w.setCharMs(100.0);
+    w.setText("Hi  World");
+
+    // Typing over a space inserts and shifts downstream text right
+    w.sync(200); // index 2 (' ')
+    press(w, 0, "!");
+    CHECK(w.text() == "Hi!  World");
+    CHECK(w.text().indexOf("World") == 5);
+    CHECK(waitForSeek(w) == 300);
+
+    // Backspace in middle removes and shifts downstream text left
+    press(w, Qt::Key_Backspace);
+    CHECK(w.text() == "Hi  World");
+    CHECK(w.text().indexOf("World") == 4);
+    CHECK(waitForSeek(w) == 200);
+
+    // Delete in middle removes and shifts downstream text left
+    w.sync(100); // index 1 ('i')
+    press(w, Qt::Key_Delete);
+    CHECK(w.text() == "H  World");
+    CHECK(w.text().indexOf("World") == 3);
+  }
+
   return 0;
 }

@@ -418,10 +418,11 @@ void GlobalSettingsDialog::loadSettings() {
     m_outputsList->clear();
     int count = 1;
     for (const QString &out : sm.preferredOutputs()) {
-        QStringList parts = out.split("|");
-        if (parts.size() >= 2) {
-            auto *item = new QListWidgetItem(QString("%1 -- %2 (%3)").arg(QString::number(count), parts[0], parts[1]));
-            item->setData(Qt::UserRole, QString("%1|%2").arg(parts[0], parts[1]));
+        QString label;
+        QString devDesc;
+        if (SettingsManager::parseOutputProfile(out, label, devDesc)) {
+            auto *item = new QListWidgetItem(QString("%1 -- %2 (%3)").arg(QString::number(count), label, devDesc));
+            item->setData(Qt::UserRole, SettingsManager::formatOutputProfile(label, devDesc));
             m_outputsList->addItem(item);
             count++;
         }
@@ -437,17 +438,29 @@ void GlobalSettingsDialog::loadSettings() {
 
 void GlobalSettingsDialog::addPreferredOutput() {
     QString label = m_newOutputNameEdit->text().trimmed();
-    QString devDesc = m_newOutputDeviceCombo->currentData().toString();
+    QString devDesc = m_newOutputDeviceCombo->currentData().toString().trimmed();
 
-    if (label.isEmpty()) {
+    if (label.isEmpty() || devDesc.isEmpty()) {
         QMessageBox::warning(this, tr("Missing fields"), tr("Please give this output a name (e.g. Sony Headphones)."));
         return;
     }
 
+    const QString entry = SettingsManager::formatOutputProfile(label, devDesc);
+    for (int i = 0; i < m_outputsList->count(); ++i) {
+        if (m_outputsList->item(i)->data(Qt::UserRole).toString() == entry) {
+            QMessageBox::information(this, tr("Duplicate profile"), tr("This audio output profile already exists."));
+            return;
+        }
+    }
+
+    QString parsedLabel;
+    QString parsedDev;
+    SettingsManager::parseOutputProfile(entry, parsedLabel, parsedDev);
+
     // Add to list widget immediately
     int count = m_outputsList->count() + 1;
-    auto *item = new QListWidgetItem(QString("%1 -- %2 (%3)").arg(QString::number(count), label, devDesc));
-    item->setData(Qt::UserRole, QString("%1|%2").arg(label, devDesc));
+    auto *item = new QListWidgetItem(QString("%1 -- %2 (%3)").arg(QString::number(count), parsedLabel, parsedDev));
+    item->setData(Qt::UserRole, entry);
     m_outputsList->addItem(item);
 
     // Clear add fields
@@ -497,11 +510,21 @@ void GlobalSettingsDialog::saveSettings() {
     QStringList outputs;
     for (int i = 0; i < m_outputsList->count(); ++i) {
         QString entry = m_outputsList->item(i)->data(Qt::UserRole).toString();
-        if (entry.contains('|')) {
-            outputs.append(entry);
+        QString label;
+        QString devDesc;
+        if (SettingsManager::parseOutputProfile(entry, label, devDesc)) {
+            const QString formatted = SettingsManager::formatOutputProfile(label, devDesc);
+            if (!outputs.contains(formatted)) {
+                outputs.append(formatted);
+            }
         }
     }
     sm.setPreferredOutputs(outputs);
+
+    // Clear orphaned active output profile if it was removed
+    if (!sm.activeOutputProfile().isEmpty() && !outputs.contains(sm.activeOutputProfile())) {
+        sm.setActiveOutputProfile("");
+    }
 
     // Save shortcuts
     for (auto it = m_tempShortcuts.begin(); it != m_tempShortcuts.end(); ++it) {

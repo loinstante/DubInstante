@@ -172,6 +172,27 @@ void SettingsManager::setPreferredOutputs(const QStringList &outputs) {
     settings.setValue("audio/preferred_outputs", outputs);
 }
 
+QString SettingsManager::formatOutputProfile(const QString &label, const QString &deviceName) {
+    QString safeLabel = label.trimmed();
+    safeLabel.replace('|', '-');
+    return safeLabel + "|" + deviceName.trimmed();
+}
+
+bool SettingsManager::parseOutputProfile(const QString &raw, QString &label, QString &deviceName) {
+    const int sep = raw.indexOf('|');
+    if (sep <= 0) {
+        return false;
+    }
+    const QString parsedLabel = raw.left(sep).trimmed();
+    const QString parsedDevice = raw.mid(sep + 1).trimmed();
+    if (parsedLabel.isEmpty() || parsedDevice.isEmpty()) {
+        return false;
+    }
+    label = parsedLabel;
+    deviceName = parsedDevice;
+    return true;
+}
+
 QString SettingsManager::activeOutputProfile() const {
     QSettings settings;
     return settings.value("audio/active_output_profile", "").toString();
@@ -190,6 +211,53 @@ bool SettingsManager::expertMode() const {
 void SettingsManager::setExpertMode(bool enabled) {
     QSettings settings;
     settings.setValue("expert_mode", enabled);
+}
+
+QStringList SettingsManager::recentProjects() const {
+    QSettings settings;
+    return settings.value("recent_projects").toStringList();
+}
+
+void SettingsManager::addRecentProject(const QString &path) {
+    const QString cleaned = path.trimmed();
+    if (cleaned.isEmpty()) {
+        return;
+    }
+    const QString normalized = QDir::cleanPath(cleaned);
+    QStringList list = recentProjects();
+    list.removeAll(normalized);
+    list.prepend(normalized);
+    constexpr int kMaxRecentProjects = 10;
+    while (list.size() > kMaxRecentProjects) {
+        list.removeLast();
+    }
+    QSettings settings;
+    settings.setValue("recent_projects", list);
+}
+
+void SettingsManager::clearRecentProjects() {
+    QSettings settings;
+    settings.remove("recent_projects");
+}
+
+bool SettingsManager::smpteTimecode() const {
+    QSettings settings;
+    return settings.value("display/smpte_timecode", false).toBool();
+}
+
+void SettingsManager::setSmpteTimecode(bool enabled) {
+    QSettings settings;
+    settings.setValue("display/smpte_timecode", enabled);
+}
+
+bool SettingsManager::rythmoAntiDomino() const {
+    QSettings settings;
+    return settings.value("rythmo/anti_domino", true).toBool();
+}
+
+void SettingsManager::setRythmoAntiDomino(bool enabled) {
+    QSettings settings;
+    settings.setValue("rythmo/anti_domino", enabled);
 }
 
 QKeySequence SettingsManager::defaultShortcut(const QString &actionId) const {

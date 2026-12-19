@@ -6,6 +6,7 @@
 #include "RythmoWidget.h"
 #include "../core/SettingsManager.h"
 #include "Palette.h"
+#include "TimeFormatter.h"
 
 #include <QFontDatabase>
 #include <QFontMetrics>
@@ -76,6 +77,10 @@ void RythmoWidget::setCharMs(double ms) {
 void RythmoWidget::setEditable(bool editable) { m_editable = editable; }
 
 bool RythmoWidget::isEditable() const { return m_editable; }
+
+void RythmoWidget::setAntiDominoMode(bool enabled) { m_antiDomino = enabled; }
+
+bool RythmoWidget::isAntiDominoMode() const { return m_antiDomino; }
 
 void RythmoWidget::setText(const QString &text) {
   if (m_text != text) {
@@ -323,13 +328,7 @@ void RythmoWidget::paintEvent(QPaintEvent *event) {
     painter.drawPolygon(tri);
 
     // Timestamp label
-    int mm = (m_currentPosition / 60000) % 60;
-    int ss = (m_currentPosition / 1000) % 60;
-    int ms = m_currentPosition % 1000;
-    QString timeStr = QString("%1:%2.%3")
-                          .arg(mm, 2, 10, QChar('0'))
-                          .arg(ss, 2, 10, QChar('0'))
-                          .arg(ms, 3, 10, QChar('0'));
+    QString timeStr = TimeFormatter::formatWithMillis(m_currentPosition);
 
     QFont smallFont = QFontDatabase::systemFont(QFontDatabase::GeneralFont);
     smallFont.setPointSize(8);
@@ -442,9 +441,13 @@ void RythmoWidget::keyPressEvent(QKeyEvent *event) {
     if (idx > m_text.length()) {
       requestDebouncedSeek(timeAtIndex(idx - 1));
     }
-    // If we are AT or WITHIN text, delete character and move back
+    // If we are AT or WITHIN text, erase character and move back
     else if (idx > 0 && idx <= m_text.length()) {
-      m_text.remove(idx - 1, 1);
+      if (m_antiDomino && idx < m_text.length()) {
+        m_text[idx - 1] = ' ';
+      } else {
+        m_text.remove(idx - 1, 1);
+      }
       requestDebouncedSeek(timeAtIndex(idx - 1));
       emit textChanged(m_text);
     }
@@ -455,7 +458,11 @@ void RythmoWidget::keyPressEvent(QKeyEvent *event) {
     if (!m_editable)
       return;
     if (idx >= 0 && idx < m_text.length()) {
-      m_text.remove(idx, 1);
+      if (m_antiDomino && idx < m_text.length() - 1) {
+        m_text[idx] = ' ';
+      } else {
+        m_text.remove(idx, 1);
+      }
       emit textChanged(m_text);
       update();
     }
@@ -465,13 +472,59 @@ void RythmoWidget::keyPressEvent(QKeyEvent *event) {
   // Printable Characters
   if (!m_editable)
     return;
-  if (!event->text().isEmpty() && event->text().at(0).isPrint()) {
-    // Pad with spaces if needed
-    while (m_text.length() < idx) {
-      m_text.append(' ');
+  const QString input = event->text();
+  if (!input.isEmpty() && input.at(0).isPrint()) {
+    if (m_antiDomino) {
+      int cursor = idx;
+      for (int i = 0; i < input.length(); ++i) {
+        const bool isPair = input[i].isHighSurrogate() &&
+                            i + 1 < input.length() &&
+                            input[i + 1].isLowSurrogate();
+        if (isPair) {
+          const QString ch = input.mid(i, 2);
+          if (cursor >= 0 && cursor < m_text.length() &&
+              m_text[cursor] == ' ') {
+            if (cursor + 1 < m_text.length() && m_text[cursor + 1] == ' ') {
+              m_text.replace(cursor, 2, ch);
+            } else {
+              m_text.replace(cursor, 1, ch);
+            }
+          } else if (cursor >= m_text.length()) {
+            while (m_text.length() < cursor) {
+              m_text.append(' ');
+            }
+            m_text.append(ch);
+          } else {
+            m_text.insert(std::max(0, cursor), ch);
+          }
+          cursor += 2;
+          ++i;
+        } else {
+          const QChar ch = input[i];
+          if (cursor >= 0 && cursor < m_text.length() &&
+              m_text[cursor] == ' ') {
+            m_text[cursor] = ch;
+          } else if (cursor >= m_text.length()) {
+            while (m_text.length() < cursor) {
+              m_text.append(' ');
+            }
+            m_text.append(ch);
+          } else {
+            m_text.insert(std::max(0, cursor), ch);
+          }
+          ++cursor;
+        }
+      }
+      requestDebouncedSeek(timeAtIndex(cursor));
+      emit textChanged(m_text);
+    } else {
+      // Classic insert behavior: pad with spaces if needed
+      while (m_text.length() < idx) {
+        m_text.append(' ');
+      }
+      m_text.insert(idx, input);
+      requestDebouncedSeek(timeAtIndex(idx + input.length()));
+      emit textChanged(m_text);
     }
-    m_text.insert(idx, event->text());
-    requestDebouncedSeek(timeAtIndex(idx + event->text().length()));
-    emit textChanged(m_text);
   }
 }

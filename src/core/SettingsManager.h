@@ -56,6 +56,8 @@ public:
     // Preferred output profiles: format "Label|DeviceName"
     QStringList preferredOutputs() const;
     void setPreferredOutputs(const QStringList &outputs);
+    static QString formatOutputProfile(const QString &label, const QString &deviceName);
+    static bool parseOutputProfile(const QString &raw, QString &label, QString &deviceName);
 
     // Active output device name
     QString activeOutputProfile() const;
@@ -64,6 +66,18 @@ public:
     // Expert mode persistence
     bool expertMode() const;
     void setExpertMode(bool enabled);
+
+    // Recent projects (.dbi / .zip), newest first, capped at 10 entries
+    QStringList recentProjects() const;
+    void addRecentProject(const QString &path);
+    void clearRecentProjects();
+
+    // Display / editing preferences
+    bool smpteTimecode() const;
+    void setSmpteTimecode(bool enabled);
+
+    bool rythmoAntiDomino() const;
+    void setRythmoAntiDomino(bool enabled);
 
     // Shortcuts management
     QKeySequence shortcut(const QString &actionId) const;

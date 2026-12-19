@@ -61,6 +61,7 @@ class QSplitter;
 class QVBoxLayout;
 class QHBoxLayout;
 class QGridLayout;
+class QMediaDevices;
 
 // Forward declaration - Utils
 struct ExportConfig;
@@ -123,6 +124,9 @@ private slots:
   void onOutputDeviceTriggered(QAction *action);
   void applyTheme();
   void updateAudioMenu();
+  void openGlobalSettings(int initialTab = 0);
+  void applyAudioOutputDevice(const QAudioDevice &device);
+  void restoreActiveAudioProfile();
   
   // Countdown
   void onCountdownTick();
@@ -163,6 +167,11 @@ private:
   void hidePostRecordBar();
   SaveData collectSaveData();
   void saveProjectTo(const QString &fileName, bool saveWithVideo);
+  void openProjectPath(const QString &fileName);
+  void rebuildRecentFilesMenu();
+  void updateTimeLabel();
+  QString formatTimecode(qint64 ms) const;
+  void applyAntiDominoMode(bool enabled);
   bool deferSaveDuringTake(PendingSave save);
   QString autosaveFilePath() const;
   QString recordIdleText() const;
@@ -240,16 +249,19 @@ private:
   // Menus and Actions
   QAction *m_actionOpenMp4;
   QAction *m_actionLoadProject;
+  QMenu *m_recentFilesMenu;
   QAction *m_actionSaveProject;
   QAction *m_actionManualExport;
 
   QAction *m_actionFullscreen;
   QAction *m_actionWindowFullScreen;
+  QAction *m_actionSmpteTimecode;
   QAction *m_actionUndo;
   QAction *m_actionRedo;
   QUndoStack *m_undoStack;
   QAction *m_actionGlobalSettings;
 
+  QAction *m_actionAntiDomino;
   QAction *m_actionPersonalizeRythmo;
 
   // Post-record notification bar
@@ -296,6 +308,8 @@ private:
   QTimer *m_autoSaveTimer;
   QMenu *m_audioMenu;
   QActionGroup *m_outputDevicesGroup;
+  QMediaDevices *m_mediaDevices = nullptr;
+  QAudioDevice m_activeAudioOutput;
 
   // Countdown overlay members
   QLabel *m_countdownLabel;

@@ -72,6 +72,60 @@ int main(int argc, char *argv[]) {
 
   CHECK(raw.value("shortcuts_migration_version").toInt() == 2);
 
+  // Recent projects: newest first, deduplicated, capped at 10, clearable
+  CHECK(sm.recentProjects().isEmpty());
+  for (int i = 1; i <= 12; ++i) {
+    sm.addRecentProject(QString("/tmp/project_%1.dbi").arg(i));
+  }
+  const QStringList recent = sm.recentProjects();
+  CHECK(recent.size() == 10);
+  CHECK(recent.first() == "/tmp/project_12.dbi");
+  CHECK(recent.last() == "/tmp/project_3.dbi");
+
+  sm.addRecentProject("/tmp/project_5.dbi");
+  CHECK(sm.recentProjects().size() == 10);
+  CHECK(sm.recentProjects().first() == "/tmp/project_5.dbi");
+  CHECK(sm.recentProjects().count("/tmp/project_5.dbi") == 1);
+
+  sm.addRecentProject("   ");
+  CHECK(sm.recentProjects().size() == 10);
+
+  sm.clearRecentProjects();
+  CHECK(sm.recentProjects().isEmpty());
+
+  // Display / editing preferences defaults and persistence
+  CHECK(!sm.smpteTimecode());
+  sm.setSmpteTimecode(true);
+  CHECK(sm.smpteTimecode());
+
+  CHECK(sm.rythmoAntiDomino());
+  sm.setRythmoAntiDomino(false);
+  CHECK(!sm.rythmoAntiDomino());
+
+  // Output profile formatting & parsing (safe against '|' in label or device name)
+  {
+    const QString normal = SettingsManager::formatOutputProfile("Studio", "USB DAC");
+    CHECK(normal == "Studio|USB DAC");
+    QString label, dev;
+    CHECK(SettingsManager::parseOutputProfile(normal, label, dev));
+    CHECK(label == "Studio" && dev == "USB DAC");
+
+    const QString pipeInLabel = SettingsManager::formatOutputProfile("A|B", "Headphones");
+    CHECK(pipeInLabel == "A-B|Headphones");
+    CHECK(SettingsManager::parseOutputProfile(pipeInLabel, label, dev));
+    CHECK(label == "A-B" && dev == "Headphones");
+
+    const QString pipeInDevice = SettingsManager::formatOutputProfile("Desk", "Line|Out 1/2");
+    CHECK(SettingsManager::parseOutputProfile(pipeInDevice, label, dev));
+    CHECK(label == "Desk" && dev == "Line|Out 1/2");
+
+    CHECK(!SettingsManager::parseOutputProfile("", label, dev));
+    CHECK(!SettingsManager::parseOutputProfile("NoSeparator", label, dev));
+    CHECK(!SettingsManager::parseOutputProfile("|OnlyDevice", label, dev));
+    CHECK(!SettingsManager::parseOutputProfile("OnlyLabel|", label, dev));
+    CHECK(!SettingsManager::parseOutputProfile("  |  ", label, dev));
+  }
+
   printf("test_settingsmanager: OK\n");
   return 0;
 }

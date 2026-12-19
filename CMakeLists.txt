@@ -270,13 +270,27 @@ add_executable(test_rythmowidget
     src/core/RythmoManager.cpp
     src/core/SettingsManager.h
     src/core/SettingsManager.cpp
+    src/utils/TimeFormatter.h
+    src/utils/TimeFormatter.cpp
 )
 target_include_directories(test_rythmowidget PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src/gui
     ${CMAKE_CURRENT_SOURCE_DIR}/src/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/utils
 )
 target_link_libraries(test_rythmowidget PRIVATE Qt6::Widgets)
 add_test(NAME test_rythmowidget COMMAND test_rythmowidget)
+
+add_executable(test_timeformatter
+    tests/test_timeformatter.cpp
+    src/utils/TimeFormatter.h
+    src/utils/TimeFormatter.cpp
+)
+target_include_directories(test_timeformatter PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/utils
+)
+target_link_libraries(test_timeformatter PRIVATE Qt6::Core)
+add_test(NAME test_timeformatter COMMAND test_timeformatter)
 
 add_executable(test_translations tests/test_translations.cpp)
 target_compile_definitions(test_translations PRIVATE

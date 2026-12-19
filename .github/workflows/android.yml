@@ -2,10 +2,16 @@ name: Android Tablet CI
 
 on:
   push:
-    branches: [ master, main, android, 'loimathos/**' ]
+    branches: [ master, main, android, 'loimathos/**', 'feat/**' ]
+    paths:
+      - 'src/tablet/**'
+      - '.github/workflows/android.yml'
     tags: [ 'v*' ]
   pull_request:
     branches: [ master, main, android ]
+    paths:
+      - 'src/tablet/**'
+      - '.github/workflows/android.yml'
   workflow_dispatch:
 
 permissions:
@@ -39,6 +45,10 @@ jobs:
 
       - name: Grant execute permission for gradlew
         run: chmod +x src/tablet/gradlew
+
+      - name: Run Android Tablet Unit Tests
+        working-directory: src/tablet
+        run: ./gradlew testDebugUnitTest --stacktrace
 
       - name: Build Android Tablet Debug APK
         working-directory: src/tablet
